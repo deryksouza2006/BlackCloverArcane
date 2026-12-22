@@ -22,10 +22,15 @@
 *.opensdf
 *.ipch
 
-# Estado local do futuro vault Obsidian
-/Docs/.obsidian/workspace.json
-/Docs/.obsidian/workspace-mobile.json
+# Configurações e estado local do Obsidian
+/Docs/.obsidian/
 /Docs/.trash/
+
+# Marcadores, temporários e histórico local do Syncthing
+/Docs/**/.stfolder
+/Docs/**/.stversions/
+/Docs/**/.syncthing.*.tmp
+/Docs/**/~syncthing~*.tmp
 
 # Metadados do sistema operacional
 Thumbs.db
