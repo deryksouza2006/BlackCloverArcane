@@ -1,0 +1,33 @@
+# Saídas de compilação, cache e dados locais da Unreal Engine
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Build/*/FileOpenOrder/
+/Plugins/**/Binaries/
+/Plugins/**/DerivedDataCache/
+/Plugins/**/Intermediate/
+/Plugins/**/Saved/
+
+# Soluções geradas e estado local das IDEs
+/.vs/
+/*.sln
+/*.slnx
+*.suo
+*.user
+*.userprefs
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.ipch
+
+# Estado local do futuro vault Obsidian
+/Docs/.obsidian/workspace.json
+/Docs/.obsidian/workspace-mobile.json
+/Docs/.trash/
+
+# Metadados do sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
