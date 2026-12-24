@@ -14,11 +14,11 @@ Encerrada por decisão do desenvolvedor. Atributos, efeitos, contatos reais e de
 
 ## Sprint 02.5 — Infraestrutura e produtividade
 
-Entrega aprovada por Deryk em 24/12/2026 após validação técnica leve e revisão da entrega. Documentação, protocolo, contexto, automações e colaboração multi-IA. Versionamento local autorizado, com integração/envio sujeitos à aprovação posterior. [[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Registro]].
+Encerrada e aprovada por Deryk em 24/12/2026. Documentação, protocolo, contexto, automações e colaboração multi-IA. Estado de integração e hashes correntes ficam centralizados em [[00 - Visao Geral/Estado Atual|Estado Atual]]. [[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Registro]].
 
 ## Sprint 03 — Ataques animados e combos terrestres
 
-Futura. Animações provisórias, janelas e encadeamento/interrupção de combo. Depende do [[00 - Visao Geral/Estado Atual#Pré-requisito da Sprint 03|pré-requisito operacional]] e de autorização. CA06, CA07 e CA14.
+Futura. Animações provisórias, janelas e encadeamento/interrupção de combo. Depende do [[00 - Visao Geral/Estado Atual#Bloqueios e débitos técnicos|pré-requisito operacional]] e de autorização. CA06, CA07 e CA14.
 
 ## Sprint 04 — Defesa, esquiva e dash
 

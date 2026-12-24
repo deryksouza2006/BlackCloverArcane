@@ -1,6 +1,6 @@
 # Backlog por sprint
 
-Sequência aprovada por Deryk em 24/12/2026. CA referencia [[09 - Testes e Bugs/Prototipo V0.1#Critérios de aceitação propostos|critérios do protótipo]]. A [[09 - Testes e Bugs/Rastreabilidade V0.1|matriz]] liga implementação e evidência. Cada atribuição utiliza o [[07 - Agentes IA/Operacao e Colaboracao#Contrato de tarefa independente de fornecedor|contrato obrigatório]].
+Sequência aprovada por Deryk em 24/12/2026. CA referencia [[09 - Testes e Bugs/Prototipo V0.1#Critérios de aceitação propostos|critérios do protótipo]]. A [[09 - Testes e Bugs/Rastreabilidade V0.1|matriz]] liga implementação e evidência. Cada atribuição utiliza o [[07 - Agentes IA/Operacao e Colaboracao#Contrato neutro de tarefa (multi-IA)|contrato obrigatório]].
 
 ## Sprint 01 — Arena, movimentação, câmera e lock-on
 
@@ -31,7 +31,7 @@ Os arquivos e requisitos específicos estão na [[09 - Testes e Bugs/Rastreabili
 
 Responsável exclusivo nesta execução é o agente principal, com revisão de Deryk. Reserva abrange AGENTS.md, README.md, .codex/agents, .gitignore, .rgignore, Scripts e notas atribuídas em Docs. A engine fica sem proprietário de edição nesta etapa. Dependência é a auditoria aprovada de 72/100 e o estado local preservado. Riscos são perder histórico, confundir validação antiga/atual e coletar conteúdo privado.
 
-Entrega aprovada por Deryk em 24/12/2026. Commits locais separados autorizados. Integração à main e envio ao GitHub aguardam decisão própria.
+Sprint encerrada por decisão de Deryk em 24/12/2026. Estado operacional e integração à `main` ficam centralizados em [[00 - Visao Geral/Estado Atual|Estado Atual]].
 
 | ID | Objetivo | Aceitação |
 | --- | --- | --- |

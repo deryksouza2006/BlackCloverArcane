@@ -1,66 +1,149 @@
 # Operação e colaboração
 
-## Protocolo obrigatório de sprint
+> Regras permanentes residem em `AGENTS.md`. Estado mutável (branch, hash, bloqueios, binários) reside exclusivamente em [[00 - Visao Geral/Estado Atual|Estado Atual]].
 
-Aplicação aprovada por Deryk na Sprint 02.5 em 24/12/2026. As regras permanentes ficam no AGENTS.md da raiz.
+## Protocolo obrigatório de sprint (7 etapas)
 
 | Etapa | Registro exigido | Evidência de passagem |
 | --- | --- | --- |
-| 1. Pré-validação | Branch, base, alterações locais, binário disponível, reserva da engine e pré-requisitos. | Pré-validação e checkpoint quando houver trabalho local. |
-| 2. Planejamento | Contrato da tarefa, responsável, escopo, arquivos reservados, dependências e riscos. | Critérios de aceitação observáveis e plano de testes proporcionais. |
+| 1. Pré-validação | Branch, base, alterações locais, binário disponível, reserva da engine e pré-requisitos. | Pré-validação e checkpoint leve inicial. |
+| 2. Planejamento | Contrato neutro, responsável, escopo, arquivos reservados, dependências e riscos. | Critérios observáveis e plano de testes proporcionais. |
 | 3. Implementação incremental | Alterações pequenas e verificáveis dentro do escopo aprovado. | Resultado por incremento e falhas encontradas. |
-| 4. Checkpoint | Fonte avaliada, estado de arquivos, próxima ação autorizada e evidências. | Cópia verificada ou checkpoint Git autorizado, com handoff atualizado. |
-| 5. Validação técnica | Comandos, ambiente, build, testes, revisão e limitações. | Resultados efetivos separados de simulações e histórico. |
+| 4. Checkpoint | Manifesto leve (ou `Full` quando necessário) e próxima ação autorizada. | `Checkpoint.json` com `Complete: true`. |
+| 5. Validação técnica | Comandos, ambiente, resultados e limites separados (estático, executado, pendente, inconclusivo). | Saídas e códigos reais. |
 | 6. Validação humana | Roteiro, observações e decisão do desenvolvedor. | Aprovação ou reprovação explícita. |
-| 7. Encerramento e versionamento | Decisão, débitos transferidos e resumo das alterações. | Commit ou push somente com autorização específica. Encerramento administrativo e evidência técnica têm campos próprios. |
+| 7. Encerramento e versionamento | Validação documental por `validate_task_closure.py`, débitos transferidos e resumo. | Commit/push somente com autorização específica. |
 
-## Contrato de tarefa independente de fornecedor
+## Atualização obrigatória do Obsidian por tarefa
 
-Use uma linha do [[08 - Roadmap/Backlog por Sprint|backlog]] e este contrato para Codex, Antigravity/Gemini, DeepSeek, Claude ou outro cliente. O consumidor recebe apenas o contexto necessário.
+Aplica-se de forma independente do cliente de IA (**OpenAI Codex**, **Google Antigravity**, **Gemini**, **DeepSeek**, **Claude** ou equivalente).
 
-| Campo | Conteúdo obrigatório |
+### Estados permitidos
+
+`Planejada` · `Em andamento` · `Em validação` · `Bloqueada` · `Concluída` · `Aguardando aprovação humana`
+
+Nenhuma tarefa pode ser marcada como `Concluída` sem os campos obrigatórios abaixo validados deterministicamente por `Scripts/validate_task_closure.py`.
+
+### Campos obrigatórios (proporcionais à complexidade)
+
+| Campo | Descrição objetiva |
 | --- | --- |
-| Identificador e objetivo | ID estável e resultado esperado. |
-| Responsável exclusivo | Pessoa ou agente que edita os recursos atribuídos. Principal responsável pela integração. |
-| Contexto mínimo | Estado Atual, notas e decisões pertinentes. |
-| Branch ou worktree | Caminho, branch e commit-base, incluindo alterações locais relevantes. |
-| Escopo e arquivos permitidos | Lista explícita, mapas e Blueprints reservados, duração da reserva e dependências. |
-| Riscos | Hipóteses de falha, fontes/binários, ciclo de vida, concorrência e pontos de recuperação aplicáveis. |
-| Aceitação e testes | Resultado observável, testes exigidos e limites da autorização de execução. |
-| Modelo e esforço | Seleção efetiva por complexidade e cliente, incluindo motivo de eventual escalada. |
-| Evidências | Comando, revisão ou hashes, ambiente, data, resultado e código de saída. |
-| Handoff | Último checkpoint, arquivos tocados, falhas, próxima ação autorizada e bloqueios. |
-| Revisão humana | Revisor, resultado e autorização específica de integração/versionamento. |
+| Identificador | ID único estável (ex.: `PRE03-INFRA`). |
+| Objetivo | Resultado esperado em 1–2 frases. |
+| Sprint relacionada | Sprint ou faixa (ex.: `Pré-Sprint 03`). |
+| Agente responsável | Pessoa ou agente que editou os recursos. |
+| Modelo utilizado | Quando disponível (não inventar). |
+| Nível de raciocínio | Quando disponível (não inventar). |
+| Estado atual | Um dos 6 estados permitidos. |
+| Branch e Commit-base | Coletados via Git (`arcane_checkpoint.py --collect-git`). |
+| Arquivos modificados | Lista objetiva dos caminhos alterados. |
+| Decisões técnicas relevantes | Apenas se houver decisão nova (ou `Nenhuma`). |
+| Testes executados | Comandos/escopo efetivamente rodados (ou motivo de não execução). |
+| Resultados e evidências | Saídas, códigos e caminhos de logs/manifestos. |
+| Problemas encontrados | Falhas ou riscos identificados. |
+| Pendências | O que ficou aberto ou dependente de outro ambiente. |
+| Próxima ação recomendada | Próximo passo concreto. |
+| Checkpoint e Data/horário | Caminho do `Checkpoint.json` e timestamp UTC/local. |
 
-## Contexto entre sessões
+### Documentos a atualizar por tipo de tarefa
 
-[[00 - Visao Geral/Visao Geral|Visão Geral]] cumpre o papel de PROJECT_CONTEXT. [[00 - Visao Geral/Estado Atual|Estado Atual]] centraliza CURRENT_STATE e HANDOFF. O backlog cumpre TASKS. O AGENTS contém regras permanentes. Essa distribuição evita cópias paralelas do mesmo estado.
+Atualize **somente** o que foi afetado (não exigir alteração de GDD/Roadmap/Arquitetura quando não houver mudança nessas áreas):
 
-Uma sessão começa por Estado Atual e tarefa atribuída, consulta decisões aplicáveis e confere o Git. Durante a tarefa, use saídas resumidas e busca por seção. Descubra as ferramentas MCP necessárias e retenha a descoberta durante a sessão. Atualize o checkpoint antes de troca de agente ou interrupção.
+| Tipo de tarefa | Documentos mínimos a atualizar |
+| --- | --- |
+| Alteração de código | Registro da tarefa, `Estado Atual`, Backlog (se mudar entrega), Arquitetura Técnica (apenas se afetar estrutura/contratos), evidências pertinentes. |
+| Correção de bug | Registro da tarefa, `Testes e Bugs` (ou nota do incidente), `Estado Atual`. |
+| Decisão arquitetural | `Decisoes Tecnicas`, Arquitetura Técnica relacionada, `Estado Atual`. |
+| Documentação / infraestrutura | Documento diretamente afetado, registro da tarefa, `Estado Atual` (se mudar estado operacional). |
 
-## Concorrência e sincronização
+### Validação determinística de encerramento
 
-Cada tarefa de edição usa branch/worktree própria quando houver trabalho paralelo. Há um único proprietário por arquivo, mapa ou Blueprint. O responsável pela engine fica registrado em Estado Atual. Builds e execuções externas pesadas são serializados. A reserva entre máquinas precisa ser coordenada pelo responsável humano, pois o arquivo de lock local cobre somente uma cópia de trabalho.
+Execute `python3 Scripts/validate_task_closure.py --task <nota.md ou .json>` (ou `Scripts/Test-ArcaneTaskClosure.ps1` no Windows). Códigos:
+- `0` (`DOCUMENTED`): corretamente documentada.
+- `1` (`INCOMPLETE`): faltam campos, evidências para testes aprovados ou documentos obrigatórios.
+- `2` (`INCONSISTENT`): diverge do Git, checkpoint ausente/incompleto, referências inválidas ou erro de entrada.
+- `10` (`AWAITING_HUMAN_APPROVAL`): completa e aguardando revisão humana.
+- `11` (`BLOCKED`): tarefa bloqueada com registro mínimo.
 
-Windows é a estação Unreal principal. Linux Mint pode apoiar revisão, notas e scripts portáteis, conforme as ferramentas disponíveis. A integração retorna ao ambiente Windows aprovado. Adaptadores de cada cliente ficam locais e consomem o mesmo contrato.
+> O validador **não** certifica correção técnica da implementação — apenas integridade documental e consistência verificável. Dados determinísticos (data, branch, HEAD, arquivos modificados) devem ser coletados por script (`arcane_checkpoint.py --collect-git`), sem chamadas extras de IA.
 
-O vault sincronizado deve indicar branch e base. Só um responsável edita cada nota de tarefa. Uma worktree auxiliar mantém suas alterações de documentação na própria branch até integração coordenada, evitando misturá-las ao vault sincronizado de outra branch. Git registra código, assets e documentos versionados. Syncthing distribui as notas e mantém histórico local. Configurações de fornecedor e credenciais permanecem locais. O MCP usa acesso privado.
+## Checkpoints e recuperação
 
-## Recuperação focada de crash
+### 7 momentos obrigatórios
 
-1. Suspenda novas operações pesadas e registre processo, horário, mapa e última ação. Preserve arquivos locais com checkpoint antes de editar ou recuperar.
-2. Leia o relatório fatal e o trecho pertinente do log. Consulte Autosaves/Backup somente para os recursos afetados. Compare cópias e hashes antes de restaurar.
-3. Compare os arquivos modificados e as dependências envolvidas com o último checkpoint. Classifique a causa como confirmada, provável ou inconclusiva.
-4. Confira fonte/binário e possíveis patches de Live Coding. Para mudança estrutural, salve, feche o editor e faça build convencional autorizado.
-5. Corrija apenas a causa identificada e execute testes proporcionais, incluindo encerramento se timers, delegates ou componentes estiverem envolvidos.
-6. Registre recuperação, evidência, limitações e próxima ação. Restauração destrutiva ou conflito entre cópias exige autorização. A investigação se expande quando a evidência indicar impacto além dos arquivos afetados.
+1. Antes de alterações de risco.
+2. Após etapas funcionais relevantes.
+3. Antes de finalizar uma sessão.
+4. Quando uma tarefa for bloqueada.
+5. Quando uma tarefa for interrompida.
+6. Antes de transferir trabalho a outra IA (handoff).
+7. Ao finalizar uma tarefa.
 
-## Métricas e relatórios
+> Não é garantido gerar checkpoint após interrupção abrupta (queda de energia, kill forçado). Priorize checkpoints incrementais leves durante a execução.
 
-O coletor usa registros incrementais do Codex CLI 0.179.0 confirmados localmente. Deduplica por response_id, conserva a atualização mais recente e ignora acumuladores de turno/sessão. Campos ausentes permanecem nulos. task_complete representa encerramento registrado pelo cliente, enquanto a aprovação humana é registrada no contrato. Quantidade de task_started descreve tentativas registradas de turno. Resultado final da tarefa, retrabalho e tentativas de build exigem registros próprios.
+### Modo leve vs backup completo
 
-Selecione explicitamente arquivos e, quando necessário, TurnId. O rótulo TaskId associa a amostra escolhida à tarefa e precisa ser conferido pelo responsável. Duração só é publicada quando duration_ms existe no evento de conclusão. Os dados publicados incluem modelo, esforço, tokens, eventos de falha e tentativas disponíveis. Tokens não representam custo monetário do plano Plus.
+- **Lightweight (padrão):** gera `Saved/Checkpoints/<TaskId>-<UTC>-<id>/Checkpoint.json` com manifesto, SHA-256 dos arquivos tocados, referência Git (`Branch`, `Head`, `SourceFingerprint`), estado, validações realizadas/pendentes, problemas e próxima ação. **Não copia binários nem assets.**
+- **Full (backups de risco):** copia arquivos explicitamente selecionados com verificação SHA-256 antes/depois e alerta quando ultrapassar `MaxCopyMB` (padrão 100 MB).
+- **Retenção e deduplicação:** prefira `Lightweight` no dia a dia e use o Git como histórico principal de texto. Backups `Full` anteriores nunca são excluídos automaticamente sem autorização humana.
 
-Os relatórios usam uma lista permitida de campos e descartam mensagens, raciocínio textual, argumentos de ferramentas e credenciais. Guarde saídas brutas em Saved. Um resumo destinado ao Git passa por revisão humana de privacidade. Os formatos locais podem mudar com a versão do cliente. Consulte [[07 - Agentes IA/Agentes IA|Agentes IA]] e `Scripts/README.md` para os comandos.
+### Recuperação focada de crash
+
+1. Suspenda operações pesadas; registre processo, horário, mapa e última ação.
+2. Leia o relatório fatal e filtre o log com `Select-ArcaneLog.ps1`.
+3. Confira `Binaries/Win64/*_patch_*.dll` via `Test-ArcanePreflight.ps1` (diagnóstico apenas; não exclua automaticamente).
+4. Compare arquivos afetados com o último checkpoint. Classifique a causa (confirmada, provável ou inconclusiva).
+5. Corrija somente a causa identificada e execute testes proporcionais em build convencional autorizado.
+6. Registre evidências, limites e próxima ação.
+
+## Contrato neutro de tarefa (multi-IA)
+
+Use este bloco mínimo em qualquer cliente (Codex, Antigravity, Gemini, DeepSeek, Claude):
+
+```markdown
+| Campo | Valor |
+| --- | --- |
+| Identificador | |
+| Contexto mínimo | Estado Atual + links estritamente necessários |
+| Objetivo | |
+| Escopo autorizado | |
+| Arquivos permitidos | |
+| Arquivos reservados | (mapas, Blueprints, notas) |
+| Dependências | |
+| Responsável | |
+| Critérios de aceitação | |
+| Testes necessários | |
+| Estado atual | Planejada |
+| Evidências | |
+| Handoff | (checkpoint, falhas, próxima ação) |
+| Aprovação humana | Necessária antes de commit/push/merge |
+```
+
+## Concorrência, Git, Obsidian e Syncthing
+
+- Limite de **2 subagentes simultâneos**, sem delegação recursiva (`.codex/config.toml` e `AGENTS.md`).
+- Propriedade exclusiva por arquivo, mapa, Blueprint e editor. Duas IAs nunca editam os mesmos arquivos simultaneamente.
+- **Git** é fonte de verdade para código, assets (LFS) e integração entre branches/computadores.
+- **Obsidian** é a base de conhecimento do projeto. **Syncthing** sincroniza o vault principal.
+- **Isolamento:** uma cópia/worktree/branch independente (ex.: Linux Mint) **não** deve editar diretamente a pasta sincronizada pelo Syncthing; alterações documentais voltam ao repositório principal após revisão e integração via Git.
+
+## Economia de tokens
+
+- Leia apenas os arquivos pertinentes e use checkpoints/handoff para retomar contexto.
+- Evite reler o GDD ou o vault inteiros.
+- Filtre logs com `Select-ArcaneLog.ps1` antes de enviar ao modelo.
+- Use `git diff` para revisões incrementais e scripts para coletar dados determinísticos.
+- Descubra ferramentas MCP uma vez por sessão.
+- Mantenha relatórios concisos e pare loops repetitivos sem progresso.
+- Ajuste modelo e esforço à complexidade; delegue somente com ganho concreto.
+
+## Compatibilidade Windows e Linux Mint
+
+- **Windows:** Unreal Engine 5.9.0, Unreal MCP, compilação C++, testes nativos, integração de Blueprints e scripts `.ps1` (PowerShell 5.1).
+- **Linux Mint:** Antigravity, auditoria, revisão de código, documentação, planejamento e scripts Python 3 portáteis (`validate_arcane_docs.py`, `validate_task_closure.py`, `arcane_checkpoint.py`, `test_arcane_portable.py`).
+
+## Métricas
+
+Registre apenas métricas efetivamente disponíveis: modelo, nível de raciocínio, tempo de execução, tokens, tokens em cache, retrabalho, falhas, tentativas e resultado da tarefa. Não invente métricas, não estime custo monetário do plano ChatGPT Plus por tokens e mantenha credenciais e conteúdo privado fora do Git. Consulte `Scripts/README.md` para o coletor Codex CLI `0.179.0`.
 
 [[Indice|Índice]]

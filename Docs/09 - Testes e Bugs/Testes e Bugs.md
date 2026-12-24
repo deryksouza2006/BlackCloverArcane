@@ -22,4 +22,8 @@ A Sprint 02 foi encerrada por decisão do desenvolvedor em 24/12/2026. Débitos 
 
 ## Sprint 02.5
 
-[[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Infraestrutura]] registra testes leves dos scripts, links, preservação e reavaliação documental. Simulação de build/teste prepara comandos. Análise de log histórico lê resultados anteriores. Execução atual tem relatório e código próprios. O [[07 - Agentes IA/Operacao e Colaboracao#Protocolo obrigatório de sprint|protocolo]] disciplina revisão técnica e humana.
+[[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Infraestrutura]] registra testes leves dos scripts, links, preservação e autoavaliação documental. Simulação de build/teste prepara comandos. Análise de log histórico lê resultados anteriores. Execução atual tem relatório e código próprios. O [[07 - Agentes IA/Operacao e Colaboracao#Protocolo obrigatório de sprint (7 etapas)|protocolo]] disciplina revisão técnica e humana.
+
+## Correções pré-Sprint 03
+
+[[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura|PRE03-INFRA]] registra correções pontuais de automação, validação documental, checkpoints leves, protocolo multi-IA e testes portáteis Python após a auditoria independente.

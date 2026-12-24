@@ -34,6 +34,14 @@ DT08 a DT10 foram constatadas no código e mantidas no encerramento da Sprint 02
 | DT14 | Implementação existente | Automação PowerShell e recibo fonte/DLL, modos DryRun e relatórios locais. | Escolha de implementação do principal na 02.5, PowerShell 5.1 disponível. Validação leve em S025.3/S025.5. Execução pesada permanece futura. |
 | DT15 | Implementação existente | Perfis herdam modelo/esforço, selecionados no contrato por complexidade. | Principal, 24/12, evita parâmetros fixos independentes da tarefa. AGENTS e S025.4. |
 
+## Decisões de infraestrutura pré-Sprint 03 (`PRE03-INFRA`)
+
+| ID | Estado | Decisão e motivo | Origem e rastreabilidade |
+| --- | --- | --- | --- |
+| DT16 | Implementação existente | Protocolo obrigatório de atualização do Obsidian por tarefa com 6 estados e validação determinística (`validate_task_closure.py`). | `PRE03-INFRA`, 24/12/2026; independência de fornecedor e encerramento verificável. |
+| DT17 | Implementação existente | Checkpoints operacionais `Lightweight` por padrão (`Full` sob demanda) e utilitários portáteis Python 3 stdlib para Linux Mint/Windows. | `PRE03-INFRA`, 24/12/2026; evitar cópia desnecessária de binários e suportar revisão fora do Windows. |
+| DT18 | Implementação existente | Recibos de build separados por configuração (`Development`/`DebugGame`), preservação de logs/exit code em falha, fingerprint LF com `Config/*.ini` e diagnóstico somente leitura de patches Live Coding. | `PRE03-INFRA`, 24/12/2026; correções da auditoria independente. |
+
 ## Classificação e revisão
 
 Requisito aprovado registra decisão do diretor. Proposta técnica registra desenho em avaliação. Implementação existente identifica código/configuração constatados. Implementação validada exige revisão, ambiente e evidência delimitados. Pendência conserva decisão ou verificação em aberto. Funcionalidade futura segue o roadmap. A classificação Aprovado dos registros originais equivale a requisito aprovado. Detalhes provisórios conservam essa condição no texto.

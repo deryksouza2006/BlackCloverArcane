@@ -39,3 +39,7 @@ Desktop.ini
 
 # Configuração local dos scripts e relatórios privados
 /Scripts/Arcane.local.json
+
+# Cache Python de scripts portáteis
+__pycache__/
+*.py[cod]

@@ -26,9 +26,9 @@ Leia notas/seções pertinentes. .rgignore exclui históricos Syncthing, caches 
 
 ## Métricas disponíveis
 
-Codex CLI 0.179.0 foi confirmado localmente. O JSONL observado contém token_usage_record com usage incremental, response_id, turn_id e modelo, além de turn_context com esforço. task_complete pode informar duration_ms. O coletor em Scripts/Measure-ArcaneAIUsage.ps1 deduplica respostas e mantém ausências desconhecidas. Aprovação humana fica no contrato.
+Codex CLI 0.179.0 foi confirmado localmente no Windows. `Scripts/Measure-ArcaneAIUsage.ps1` lê `token_usage_record` incremental, deduplica por `response_id`, trata campos/timestamps inválidos sem interromper a coleta e mantém ausências nulas. Outros clientes (Antigravity, Gemini, DeepSeek, Claude) ainda não possuem parser automático de sessão — registre métricas apenas quando efetivamente disponíveis no cliente, sem inventar valores nem estimar custo monetário do plano ChatGPT Plus.
 
-Históricos incluem clientes de outras versões. O relatório conserva as versões observadas. Conteúdo de mensagens e limites de plano são descartados. Consulte o protocolo e Scripts/README.md para atribuição e interpretação.
+Históricos incluem clientes de outras versões. Conteúdo de mensagens, credenciais e limites de plano são descartados. Consulte [[07 - Agentes IA/Operacao e Colaboracao|Operação e Colaboração]] e `Scripts/README.md`.
 
 Referências oficiais consultadas na auditoria de 23/12/2026, [modo não interativo](https://learn.chatgpt.com/docs/non-interactive-mode) e [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents). A Sprint 02.5 verifica o formato local instalado.
 

@@ -1,40 +1,66 @@
 # Automação do Project Arcane
 
-Requer Windows PowerShell 5.1 ou PowerShell 7, Git e Git LFS disponíveis no PATH. Os scripts usam o projeto ao lado de Scripts por padrão. `-ProjectRoot` ou `-ProjectFile` selecionam outra cópia. Execute pela raiz usando PowerShell ou invocando `powershell.exe -NoProfile -File Scripts/Nome.ps1` no Git Bash.
+## Compatibilidade por ambiente
 
-## Comandos
+| Ferramenta | Windows (PS 5.1 / Win64) | Linux Mint (Python 3 stdlib) | Finalidade |
+| --- | :---: | :---: | --- |
+| `Test-ArcanePreflight.ps1` | Sim | Não | Git, fingerprint, recibo por configuração e diagnóstico de patches Live Coding. |
+| `Build-Arcane.ps1` | Sim | Não | Build convencional UBT (≤2 ações), recibo por configuração e preservação de stdout/stderr/exit code. |
+| `Test-ArcaneNative.ps1` | Sim | Não | Execução headless (`NullRHI`) e `-AnalyzeLog` com JSON único válido. |
+| `Test-ArcaneLfs.ps1` | Sim | Não | Presença/hashes LFS e regras para todas as extensões de `.gitattributes` (suporta lista vazia). |
+| `Save-ArcaneCheckpoint.ps1` | Sim | Não | Checkpoint operacional `Lightweight` (padrão) ou `Full` (verificado). |
+| `Select-ArcaneLog.ps1` | Sim | Não | Triagem heurística de logs em 9 categorias com resumo de contagens. |
+| `Measure-ArcaneAIUsage.ps1` | Sim | Não | Métricas incrementais Codex CLI `0.179.0` com tolerância a registros inválidos/ausentes. |
+| `Test-ArcaneDocs.ps1` | Sim | Não | Validação documental completa + consistência com Git. |
+| `Test-ArcaneTaskClosure.ps1` | Wrapper | Não | Encaminha ao `validate_task_closure.py` usando Python 3 do PATH. |
+| `Test-ArcaneInfrastructure.ps1` | Sim | Não | Suíte sintética Windows PowerShell 5.1 (pendente de execução no Windows). |
+| `validate_arcane_docs.py` | Sim | Sim | Valida `Docs/`, `README.md`, `AGENTS.md`, `Scripts/README.md`, links locais, arquivos e Git. |
+| `validate_task_closure.py` | Sim | Sim | Valida encerramento documental de tarefas com 5 vereditos/códigos verificáveis. |
+| `arcane_checkpoint.py` | Sim | Sim | Coleta determinística de Git e checkpoints `lightweight`/`full` portáteis. |
+| `test_arcane_portable.py` | Sim | Sim | Testes reais dos scripts Python + validação estática dos `.ps1`. |
 
-| Script | Uso | Efeito |
-| --- | --- | --- |
-| Test-ArcanePreflight.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcanePreflight.ps1` | Leitura de projeto, Git, LFS e correspondência por recibo. |
-| Build-Arcane.ps1 | `powershell.exe -NoProfile -File Scripts/Build-Arcane.ps1 -EngineRoot CAMINHO_DA_ENGINE -DryRun` | Simulação por padrão neste exemplo. Retire DryRun apenas em tarefa autorizada. |
-| Test-ArcaneNative.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcaneNative.ps1 -EngineRoot CAMINHO_DA_ENGINE -DryRun` | Simula o comando headless. RequireCurrentBinary exige recibo compatível na execução real. |
-| Test-ArcaneNative.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcaneNative.ps1 -AnalyzeLog Saved/Logs/Sprint02-Recovery-Automation-Final.log` | Analisa evidência histórica sem iniciar a engine. |
-| Test-ArcaneLfs.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcaneLfs.ps1` | Confere objetos locais, materialização e regras de assets. VerifyContent também lê hashes dos objetos rastreados. |
-| Select-ArcaneLog.ps1 | `powershell.exe -NoProfile -File Scripts/Select-ArcaneLog.ps1 -Path Saved/Logs/Sprint02-Recovery-Automation-Final.log -MaxEntries 12` | Triagem limitada por categorias, com contexto configurável. |
-| Test-ArcaneDocs.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcaneDocs.ps1` | Confere notas, títulos, assets locais, fontes citadas, ordem das sprints, critérios CA e estrutura básica dos perfis. |
-| Save-ArcaneCheckpoint.ps1 | `powershell.exe -NoProfile -File Scripts/Save-ArcaneCheckpoint.ps1 -TaskId S025 -Owner principal -Summary "Checkpoint de infraestrutura"` | Copia alterações locais para Saved/Checkpoints e confere hashes. Files restringe a seleção. |
-| Measure-ArcaneAIUsage.ps1 | `powershell.exe -NoProfile -File Scripts/Measure-ArcaneAIUsage.ps1 -SessionPath CAMINHO_DO_ROLLOUT -TaskId S025` | Lê JSONL selecionado e exporta somente métricas permitidas. TurnId restringe o turno. OutputPath salva JSON. |
-| Test-ArcaneInfrastructure.ps1 | `powershell.exe -NoProfile -File Scripts/Test-ArcaneInfrastructure.ps1 -EngineRoot CAMINHO_DA_ENGINE` | Executa validações leves, fixtures e DryRun. Mantém artefatos de verificação em Saved/Automation. |
+Os scripts `.ps1` usam **UTF-8 com BOM** e sintaxe compatível com **Windows PowerShell 5.1**. Os scripts `.py` usam apenas a biblioteca padrão do Python 3.
+
+## Exemplos rápidos
+
+Windows (PowerShell ou Git Bash):
+- `powershell.exe -NoProfile -File Scripts/Test-ArcanePreflight.ps1 -Configuration Development`
+- `powershell.exe -NoProfile -File Scripts/Build-Arcane.ps1 -DryRun -Configuration Development`
+- `powershell.exe -NoProfile -File Scripts/Test-ArcaneNative.ps1 -DryRun -Configuration Development`
+- `powershell.exe -NoProfile -File Scripts/Test-ArcaneNative.ps1 -AnalyzeLog Saved/Logs/Sprint02-Recovery-Automation-Final.log`
+- `powershell.exe -NoProfile -File Scripts/Test-ArcaneTaskClosure.ps1 -TaskFile "Docs/09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura.md"`
+
+Linux Mint / Windows (Python 3):
+- `python3 Scripts/validate_arcane_docs.py`
+- `python3 Scripts/arcane_checkpoint.py --collect-git`
+- `python3 Scripts/arcane_checkpoint.py --task-id T01 --owner agente --summary "Resumo" --mode lightweight`
+- `python3 Scripts/validate_task_closure.py --task "Docs/09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura.md"`
+- `python3 Scripts/test_arcane_portable.py`
 
 ## Configuração e segurança
 
-A engine é resolvida por EngineRoot, variável ARCANE_ENGINE_ROOT, Scripts/Arcane.local.json ou registro local da instalação. Copie Arcane.local.example.json para Arcane.local.json e informe a raiz da engine, se necessário. A configuração pessoal é ignorada pelo Git. A versão exigida é 5.9.0.
+A engine é resolvida por `-EngineRoot`, `ARCANE_ENGINE_ROOT`, `Scripts/Arcane.local.json` (ignorado pelo Git) ou registro Windows (`HKLM`). Versão exigida: UE `5.9.0`.
 
-DryRun valida caminhos e imprime argumentos. Preserva os artefatos de build e teste. Operações reais usam log exclusivo em Saved/Automation, verificam processos existentes e mantêm lock exclusivo local. O build usa o .NET distribuído com a engine e UBT com NoHotReloadFromIDE e no máximo duas ações paralelas. Salve assets e confira gravações antes de fechar o editor. Avise o desenvolvedor antes de qualquer nova instância. Testes reais iniciam UnrealEditor-Cmd com NullRHI.
+- **Recibos separados por configuração:** `Build-Arcane.ps1` grava `Saved/Automation/BuildReceipt-Development.json` ou `BuildReceipt-DebugGame.json` (e atualiza `BuildReceipt.json`). `Test-ArcanePreflight.ps1` e `Test-ArcaneNative.ps1` validam `Configuration`, `Succeeded`, `ExitCode`, `SourceFingerprint` e `BinarySha256`. Recibos ausentes, inválidos, corrompidos ou de configuração divergente retornam status explícito (`MissingReceipt`, `InvalidReceipt`, `ConfigurationMismatch`, `BuildFailed`, `SourceMismatch`, `MissingBinary`, `BinaryMismatch`).
+- **Logs em falha de build:** stdout e stderr são sempre gravados em `Build-<Config>-<id>.streams.log` (e copiados para o `.log` principal caso o UBT não o crie). Em falha, um recibo `Succeeded = false` preserva o `ExitCode` original e o script sai com esse código.
+- **Timeout e processos:** em timeout, `Stop-ArcaneOwnedProcessTree` encerra apenas a árvore do PID iniciado pelo próprio script (`taskkill /PID <id> /T /F` no Windows). Processos externos nunca são encerrados.
+- **Fingerprint:** cobre `Source/**/*.{h,cpp,cs,inl}`, `Config/**/*.ini` e `.uproject`, normalizando `CRLF`/`CR` para `LF` antes do SHA-256.
+- **Live Coding patches:** `Get-ArcaneLiveCodingPatches` diagnostica arquivos `Binaries/Win64/*_patch_*.dll|pdb` **sem excluí-los**.
+- **Checkpoints:** modo padrão `Lightweight` grava apenas manifesto, hashes e estado Git (sem copiar binários/assets). Modo `Full` copia arquivos selecionados, verifica SHA-256 e emite aviso acima de `MaxCopyMB` (padrão 100 MB). Nenhum script exclui backups/checkpoints existentes.
+- **LFS:** `Test-ArcaneLfs.ps1` deriva extensões dinamicamente de `.gitattributes` e trata listas vazias sem erro de indexação.
 
-Um recibo de build vincula hashes de Source e descritor à DLL produzida. A conferência identifica divergências posteriores. Builds externos conservam suas evidências próprias. RequireCurrentBinary permite exigir verificação por recibo quando isso fizer parte da tarefa. A ausência de recibo significa correspondência desconhecida e aparece na pré-validação.
+## Categorias de log e códigos de saída
 
-## Resultados e limites
+`ConvertTo-ArcaneLogCategory` e `Select-ArcaneLog.ps1` separam: `Fatal`, `Assertion`, `Ensure`, `ProjectError`, `EngineError`, `Warning`, `UnknownError`, `TestResult`, `BuildResult`. No `Get-ArcaneTestLog`:
+- Bloqueiam por padrão: `Fatal`, `Assertion` e `ProjectError` (além de falha de teste, fila incompleta ou saída != 0).
+- `Ensure`, `EngineError` e `Warning` são contabilizados separadamente sem falsos positivos do projeto (flags opcionais `-FailOnEnsure` e `-FailOnEngineError` permitem endurecer).
+- `QueueCount` é validado contra `TotalUniqueTests` (todos os testes reportados no log), garantindo que testes extras fora do filtro não quebrem a comparação e que nenhum teste fique faltando.
 
-Códigos de saída usam 0 para operação bem-sucedida, 1 para problemas detectados ou dados incompletos e 2 para erro de execução/pré-requisito. Código 0 de uma simulação significa apenas comando preparado. O build preserva o código nativo no recibo/log. O teste real preserva resultados individuais e saída da engine, falhando se faltar a quantidade mínima, conclusão da fila, status zero ou houver falha de teste/erro fatal. MinimumTests deve acompanhar a suíte em futuras sprints.
+Códigos de saída:
+- Scripts gerais: `0` sucesso, `1` problemas/dados incompletos/falha de teste, `2` erro de execução/pré-requisito/inconsistência.
+- `Build-Arcane.ps1`: `0` sucesso, `ExitCode` nativo em falha do UBT, `2` erro de pré-requisito.
+- `validate_task_closure.py` / `Test-ArcaneTaskClosure.ps1`: `0` `DOCUMENTED`, `1` `INCOMPLETE`, `2` `INCONSISTENT`, `10` `AWAITING_HUMAN_APPROVAL`, `11` `BLOCKED`. A validação é puramente documental e **não certifica correção técnica**.
 
-O verificador de infraestrutura usa 1 para falha de uma verificação. Seus testes sintéticos exercitam caminhos de falha sem executar a engine. Scripts são gravados em UTF-8 com BOM para compatibilidade com Windows PowerShell 5.1.
+## Métricas de IA
 
-AnalyzeLog lê resultados existentes e pode devolver zero para uma execução histórica bem-sucedida. Não representa nova execução. Outros erros do log são contados no resumo e continuam sujeitos a diagnóstico. O filtro de logs é triagem heurística. Categoria Unknown conserva erros sem atribuição confirmada.
-
-O validador de documentação confirma destinos locais. Coerência semântica, APIs, links externos e correção de Blueprints exigem revisão específica. A verificação LFS padrão confere presença. VerifyContent confere integridade dos objetos. Nenhuma delas atesta disponibilidade dos objetos no servidor remoto.
-
-Checkpoint preserva arquivos modificados, novos e registro de exclusões, sem aplicar restauração. Um manifesto Complete só é emitido depois das cópias verificadas. Saved permanece local e deve ter política de backup definida pelo desenvolvedor.
-
-O coletor de IA usa exclusivamente usage incremental por response_id. Soma campos apenas quando todos os registros selecionados possuem o valor. Modelos e esforços ausentes permanecem desconhecidos. TaskOutcome fica nulo para receber validação humana. Erros e tentativas são eventos registrados pelo cliente. Saídas não incluem conteúdo de conversas. Seleções com linhas JSON inválidas retornam 1 e preservam a indicação de incompletude. Formatos sem registros incrementais produzem métricas desconhecidas, com aviso.
+`Measure-ArcaneAIUsage.ps1` lê exclusivamente `token_usage_record` incremental do Codex CLI `0.179.0`, deduplicando por `response_id`. Campos ou timestamps ausentes/inválidos são contabilizados em `InvalidUsageRecords`/`MalformedLines` (saída `1`) sem interromper a coleta. Outros clientes (Antigravity, Gemini, DeepSeek, Claude) geram aviso neutro sem inventar tokens nem estimar custo monetário do plano ChatGPT Plus.

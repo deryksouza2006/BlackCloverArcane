@@ -4,7 +4,10 @@
 
 Etapa autorizada por Deryk em 24/12/2026, após auditoria de 72/100. Sprints 01 e 02 encerradas por decisão do desenvolvedor. Responsável exclusivo pela implementação desta etapa é o agente principal. A revisão humana e o versionamento têm autorização própria.
 
-Entrega aprovada por Deryk em 24/12/2026. Na mesma autorização, o desenvolvedor pediu commits separados e revisão de checkpoint, LFS e credenciais. A composição é 19 arquivos de gameplay/configuração no commit d9b207e8155b38b68553923e6f362b29eb525d8d e 39 arquivos de infraestrutura/documentação no commit chore: establish development infrastructure and AI workflows. Notas compartilhadas foram mantidas integralmente na segunda entrega. Os hashes finais constam no histórico Git e no recibo local Saved/Versioning/Sprint02-Sprint025/Commits.json. Integração à main e envio ao GitHub aguardam aprovação posterior.
+Entrega aprovada por Deryk em 24/12/2026. Na mesma autorização, o desenvolvedor pediu commits separados e revisão de checkpoint, LFS e credenciais. A composição histórica foi de 19 arquivos de gameplay/configuração (`d9b207e`) e 39 arquivos de infraestrutura/documentação (`chore: establish development infrastructure and AI workflows`). Os hashes e o estado operacional vigente ficam centralizados em [[00 - Visao Geral/Estado Atual|Estado Atual]].
+
+> [!NOTE] Nota de atualização (24/12/2026 — preservando registro histórico)
+> As Sprints 02 e 02.5 encontram-se integradas à `main` (ver [[00 - Visao Geral/Estado Atual|Estado Atual]]). A pontuação **93/100** abaixo foi uma **autoavaliação interna** do agente principal à época; a auditoria independente posterior (em `fix/pre-sprint-03-infrastructure`) reavaliou pontos específicos e originou [[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura|PRE03-INFRA]], sem reabrir esta sprint.
 
 S025.1 a S025.5 cobrem documentação, contratos, scripts, coordenação e validação leve. Arquivos reservados e critérios ficam no [[08 - Roadmap/Backlog por Sprint#Sprint 02.5 — Infraestrutura e produtividade|backlog]]. O [[00 - Visao Geral/Estado Atual|checkpoint]] identifica base, binários e débitos.
 

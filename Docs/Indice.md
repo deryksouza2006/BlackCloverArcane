@@ -4,6 +4,7 @@
 - [[07 - Agentes IA/Operacao e Colaboracao|Protocolo de sprints e colaboração]]
 - [[09 - Testes e Bugs/Rastreabilidade V0.1|Rastreabilidade da V0.1]]
 - [[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Sprint 02.5 e validações]]
+- [[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura|PRE03-INFRA — Infraestrutura pré-Sprint 03]]
 
 - [[00 - Visao Geral/Visao Geral|Visão geral]]
 - [[01 - Game Design/Game Design|Game design]]

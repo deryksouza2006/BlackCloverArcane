@@ -1,27 +1,19 @@
 ﻿[CmdletBinding()]
-param([string]$ProjectRoot, [string]$ProjectFile, [switch]$RequireCurrentBinary)
+param(
+    [string]$ProjectRoot, [string]$ProjectFile,
+    [ValidateSet('Development', 'DebugGame')][string]$Configuration = 'Development',
+    [switch]$RequireCurrentBinary,
+    [switch]$FailOnLiveCodingPatches
+)
 . "$PSScriptRoot/Arcane.Common.ps1"
 try {
     $project = Get-ArcaneProject $ProjectRoot $ProjectFile
-    $branch = Invoke-ArcaneGit $project.Root @('branch', '--show-current')
-    $head = Invoke-ArcaneGit $project.Root @('rev-parse', 'HEAD')
-    $status = Invoke-ArcaneGit $project.Root @('status', '--short', '--untracked-files=all')
-    $lfs = Invoke-ArcaneGit $project.Root @('lfs', 'version')
-    $fingerprint = Get-ArcaneFingerprint $project
-    $receiptPath = Join-Path $project.Root 'Saved/Automation/BuildReceipt.json'
-    $binaryState = 'Sem recibo verificável para as fontes atuais'
-    $current = $false
-    if (Test-Path -LiteralPath $receiptPath) {
-        $receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
-        $binary = Join-Path $project.Root $receipt.Binary
-        $current = $receipt.SourceFingerprint -eq $fingerprint -and (Test-Path -LiteralPath $binary)
-        if ($current) { $current = (Get-FileHash -LiteralPath $binary).Hash -eq $receipt.BinarySha256 }
-        if ($current) { $binaryState = 'Fonte e binário correspondem ao recibo de build' }
-    }
-    [pscustomobject]@{
-        Project = $project.Name; Branch = $branch; Head = $head; GitLfs = $lfs
-        LocalChanges = $status; SourceFingerprint = $fingerprint; BinaryState = $binaryState
-    } | ConvertTo-Json -Depth 4
-    if ($RequireCurrentBinary -and !$current) { exit 2 }
+    $state = Get-ArcanePreflightState $project $Configuration
+    $state | ConvertTo-Json -Depth 5
+    if ($RequireCurrentBinary -and !$state.BinaryCurrent) { exit 2 }
+    if ($FailOnLiveCodingPatches -and $state.LiveCodingPatches.Count -gt 0) { exit 2 }
     exit 0
-} catch { Write-Error $_ -ErrorAction Continue; exit 2 }
+} catch {
+    [pscustomobject]@{ Error = $_.Exception.Message; ExitCode = 2 } | ConvertTo-Json -Depth 4
+    exit 2
+}

@@ -16,33 +16,87 @@ try {
     if (!$dotnet.Count) { throw 'Runtime .NET Win64 da engine ausente.' }
     $ubt = Join-Path $engine 'Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll'
     if (!(Test-Path -LiteralPath $ubt)) { throw 'Unreal Build Tool ausente.' }
-    $log = Join-Path $project.Root ('Saved/Automation/Build-' + [guid]::NewGuid().ToString('N') + '.log')
+    $runId = [guid]::NewGuid().ToString('N')
+    $automationDir = Join-Path $project.Root 'Saved/Automation'
+    $log = Join-Path $automationDir ("Build-$Configuration-$runId.log")
+    $streamLog = Join-Path $automationDir ("Build-$Configuration-$runId.streams.log")
     $arguments = @($ubt, ($project.Name + 'Editor'), 'Win64', $Configuration,
         ('-Project=' + $project.File), '-WaitMutex', '-NoHotReloadFromIDE',
         ('-MaxParallelActions=' + $MaxParallelActions), ('-Log=' + $log))
+    $patches = @(Get-ArcaneLiveCodingPatches $project)
     if ($DryRun) {
-        Write-Output ('SIMULAÇÃO. Executável ' + $dotnet[0].FullName)
-        Write-Output ($arguments | ForEach-Object { ConvertTo-ArcaneArgument $_ })
+        [pscustomobject]@{
+            Mode = 'DryRun'
+            Label = 'SIMULAÇÃO'
+            Configuration = $Configuration
+            Executable = $dotnet[0].FullName
+            Arguments = @($arguments | ForEach-Object { ConvertTo-ArcaneArgument $_ })
+            Log = $log
+            LiveCodingPatches = $patches
+        } | ConvertTo-Json -Depth 5
         exit 0
     }
     $operation = Enter-ArcaneHeavyOperation $project
+    [IO.Directory]::CreateDirectory($automationDir) | Out-Null
     $before = Get-ArcaneFingerprint $project
+    $head = Invoke-ArcaneGit $project.Root @('rev-parse', 'HEAD')
     $result = Invoke-ArcaneNative $dotnet[0].FullName $arguments $project.Root $TimeoutSeconds
-    if ($result.ExitCode -ne 0) { throw "Build falhou com código $($result.ExitCode). Consulte $log" }
-    if ($before -ne (Get-ArcaneFingerprint $project)) { throw 'As fontes mudaram durante o build. Recibo não emitido.' }
-    $suffix = ''
-    if ($Configuration -eq 'DebugGame') { $suffix = '-Win64-DebugGame' }
-    $binaryRelative = 'Binaries/Win64/UnrealEditor-' + $project.Module + $suffix + '.dll'
+    $utf8NoBom = New-Object Text.UTF8Encoding($false)
+    $streamText = "=== EXIT CODE: $($result.ExitCode) ===`n=== STDOUT ===`n$($result.StdOut)`n=== STDERR ===`n$($result.StdErr)`n"
+    [IO.File]::WriteAllText($streamLog, $streamText, $utf8NoBom)
+    if (!(Test-Path -LiteralPath $log)) {
+        [IO.File]::WriteAllText($log, $streamText, $utf8NoBom)
+    }
+    $receiptPath = Get-ArcaneBuildReceiptPath $project $Configuration
+    $latestPath = Join-Path $automationDir 'BuildReceipt.json'
+    if ($result.ExitCode -ne 0) {
+        $failedReceipt = [pscustomobject]@{
+            SchemaVersion = 2; Succeeded = $false; CompletedUtc = [DateTime]::UtcNow.ToString('o')
+            Head = $head; SourceFingerprint = $before; Configuration = $Configuration
+            Binary = $null; BinarySha256 = $null; ExitCode = $result.ExitCode
+            Log = $log; StreamLog = $streamLog; LiveCodingPatches = $patches
+        }
+        Write-ArcaneJson $receiptPath $failedReceipt
+        Write-ArcaneJson $latestPath $failedReceipt
+        [pscustomobject]@{
+            Succeeded = $false; Configuration = $Configuration; ExitCode = $result.ExitCode
+            Log = $log; StreamLog = $streamLog; ReceiptPath = $receiptPath; LiveCodingPatches = $patches
+        } | ConvertTo-Json -Depth 5
+        exit $result.ExitCode
+    }
+    $after = Get-ArcaneFingerprint $project
+    if ($before -ne $after) {
+        $dirtyReceipt = [pscustomobject]@{
+            SchemaVersion = 2; Succeeded = $false; CompletedUtc = [DateTime]::UtcNow.ToString('o')
+            Head = $head; SourceFingerprint = $before; Configuration = $Configuration
+            Binary = $null; BinarySha256 = $null; ExitCode = 2
+            Reason = 'Fontes ou configurações mudaram durante o build.'
+            Log = $log; StreamLog = $streamLog; LiveCodingPatches = $patches
+        }
+        Write-ArcaneJson $receiptPath $dirtyReceipt
+        Write-ArcaneJson $latestPath $dirtyReceipt
+        throw 'As fontes ou configurações mudaram durante o build. Recibo válido não emitido.'
+    }
+    $binaryRelative = Get-ArcaneBinaryRelativePath $project $Configuration
     $binary = Join-Path $project.Root $binaryRelative
     if (!(Test-Path -LiteralPath $binary)) { throw 'Build retornou zero, mas a DLL esperada está ausente.' }
     $receipt = [pscustomobject]@{
-        CompletedUtc = [DateTime]::UtcNow.ToString('o'); Head = Invoke-ArcaneGit $project.Root @('rev-parse', 'HEAD')
-        SourceFingerprint = $before; Binary = $binaryRelative
-        BinarySha256 = (Get-FileHash -LiteralPath $binary).Hash; ExitCode = $result.ExitCode
-        Configuration = $Configuration; Log = $log
+        SchemaVersion = 2; Succeeded = $true; CompletedUtc = [DateTime]::UtcNow.ToString('o')
+        Head = $head; SourceFingerprint = $before; Configuration = $Configuration
+        Binary = $binaryRelative
+        BinarySha256 = (Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLowerInvariant()
+        ExitCode = $result.ExitCode; Log = $log; StreamLog = $streamLog
+        LiveCodingPatches = $patches
     }
-    Write-ArcaneJson (Join-Path $project.Root 'Saved/Automation/BuildReceipt.json') $receipt
-    Write-Output "Build concluído. Código 0. Evidência em $log"
+    Write-ArcaneJson $receiptPath $receipt
+    Write-ArcaneJson $latestPath $receipt
+    [pscustomobject]@{
+        Succeeded = $true; Configuration = $Configuration; ExitCode = $result.ExitCode
+        Log = $log; StreamLog = $streamLog; ReceiptPath = $receiptPath
+        Binary = $binaryRelative; LiveCodingPatches = $patches
+    } | ConvertTo-Json -Depth 5
     exit 0
-} catch { Write-Error $_ -ErrorAction Continue; exit 2 }
-finally { if ($operation) { $operation.Dispose() } }
+} catch {
+    [pscustomobject]@{ Succeeded = $false; Error = $_.Exception.Message; ExitCode = 2 } | ConvertTo-Json -Depth 4
+    exit 2
+} finally { if ($operation) { $operation.Dispose() } }
