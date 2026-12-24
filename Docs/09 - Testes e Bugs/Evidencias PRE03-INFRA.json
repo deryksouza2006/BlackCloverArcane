@@ -1,0 +1,597 @@
+{
+    "TaskId":  "PRE03-INFRA",
+    "RecordedUtc":  "2026-12-24T05:26:06.510189+00:00",
+    "EvidenceType":  "Resultados da revisão Windows anterior, preservados sem reexecutar testes.",
+    "HumanApproval":  "Deryk aprovou a revisão e autorizou encerramento, commit, publicação e integração à main nesta sessão.",
+    "Infrastructure":  {
+                           "DateUtc":  "2026-12-24T05:15:09.5063554Z",
+                           "Checks":  [
+                                          {
+                                              "Check":  "Sintaxe Arcane.Common.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Build-Arcane.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Measure-ArcaneAIUsage.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Save-ArcaneCheckpoint.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Select-ArcaneLog.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcaneDocs.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcaneInfrastructure.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcaneLfs.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcaneNative.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcanePreflight.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Sintaxe Test-ArcaneTaskClosure.ps1",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Pré-validação real retorna JSON válido",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Simulação JSON válido Build-Arcane.ps1 Development",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Simulação JSON válido Build-Arcane.ps1 DebugGame",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Simulação JSON válido Test-ArcaneNative.ps1 Development",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Simulação JSON válido Test-ArcaneNative.ps1 DebugGame",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fingerprint normaliza CRLF e LF",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fingerprint detecta mudança em Config/*.ini",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fingerprint idêntico Python e PS MeuProjeto",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fingerprint idêntico Python e PS Demo",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Detecta patch residual Live Coding sem excluir",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo DebugGame rejeitado para Development",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo DebugGame aceito para DebugGame",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo corrompido retorna InvalidReceipt",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo de falha preserva status BuildFailed",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo Development válido",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo rejeita fontes divergentes",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Succeeded textual rejeitado",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Schema 2 exige Succeeded booleano",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo legado válido permanece aceito",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "ExitCode inválido rejeitado sem exceção",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Recibo rejeita hash divergente da DLL",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva falha e recibo exit",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva stdout/stderr exit",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva falha e recibo timeout",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva stdout/stderr timeout",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva falha e recibo throw",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva falha e recibo missing",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Driver sintético preserva stdout/stderr missing",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Timeout real de processo leve preserva saída e código 124",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Classificação diferenciada de logs e falha em ProjectError",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Ensure e Warning não bloqueiam por padrão, mas FailOnEnsure bloqueia",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Assertion failed bloqueia resultado",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Mensagem informativa de plugin classificada Info",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Warning de GAS classificado Warning",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Resultado Fail reprova mesmo com exit zero",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fila considera testes extras fora do filtro",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fila incompleta reprova",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Validação documental real",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Wikilink e link Markdown ausentes detectados",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Checkpoint Lightweight válido sem cópia",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Checkpoint rejeita arquivo fora do projeto",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Checkpoint Full verifica cópia por SHA256",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Encerramento via Python explícito mantém código 10 e JSON",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Métricas tratam timestamp e usage inválidos sem crashar",
+                                              "Passed":  true
+                                          },
+                                          {
+                                              "Check":  "Fontes e configurações preservadas",
+                                              "Passed":  true
+                                          }
+                                      ],
+                           "ExitCode":  0,
+                           "Scope":  "Infraestrutura leve Windows PowerShell 5.1. Builds e testes Unreal apenas simulados."
+                       },
+    "PortableTests":  {
+                          "ExitCode":  0,
+                          "Names":  [
+                                        "test_fingerprint_canonical_order_unicode_and_uppercase_ini",
+                                        "test_fingerprint_normalizes_crlf_and_tracks_config",
+                                        "test_lightweight_and_full_checkpoint_and_outside_rejection",
+                                        "test_key_fixes_present_in_ps1_sources",
+                                        "test_no_ps7_only_operators_and_balanced_braces",
+                                        "test_utf8_bom_on_all_ps1",
+                                        "test_repo_docs_and_git_consistency",
+                                        "test_all_five_verdicts",
+                                        "test_incomplete_checkpoint_rejected",
+                                        "test_mandatory_decisions_and_problems_and_utf8_bom",
+                                        "test_detects_git_branch_contradiction",
+                                        "test_fixtures_negative_wiki_and_markdown_links",
+                                        "test_heading_missing_and_valid_markdown_link",
+                                        "test_ignores_external_links_and_fenced_code"
+                                    ]
+                      },
+    "ReviewSummaryAtValidation":  {
+                                      "TaskId":  "PRE03-INFRA",
+                                      "DateUtc":  "2026-12-24T05:19:46.7400444Z",
+                                      "Head":  "047fe6af0ef6db78d9220c8edb5a8426de399f50",
+                                      "ComparedAgainst":  "b0d675b8ef93054a964a214dbbf0c155e70ce454",
+                                      "PowerShell":  "5.1.26100.9818",
+                                      "InfrastructureChecks":  56,
+                                      "InfrastructureExit":  0,
+                                      "PortableTests":  14,
+                                      "PortableExit":  0,
+                                      "InfrastructureEvidence":  "Saved/Automation/Infrastructure-66f63a026ee64e2c962252da33f3327f/Validation.json",
+                                      "GitLfsObjects":  766,
+                                      "GitLfsExit":  0,
+                                      "GitLfsFsckExit":  0,
+                                      "DocsPowerShellExit":  0,
+                                      "DocsPythonExit":  0,
+                                      "DryRunConfigurations":  [
+                                                                   "Development",
+                                                                   "DebugGame"
+                                                               ],
+                                      "DryRunExit":  0,
+                                      "RealReceiptDevelopment":  "MissingReceipt",
+                                      "RealReceiptDebugGame":  "MissingReceipt",
+                                      "RequireCurrentBinaryExit":  2,
+                                      "HistoricalLogAnalysisExit":  0,
+                                      "HistoricalStrictExit":  1,
+                                      "HistoricalTests":  4,
+                                      "ClosureExit":  10,
+                                      "State":  "Aguardando aprovação humana",
+                                      "Checkpoint":  "Saved/Checkpoints/PRE03-INFRA-20261224T051806-e4ddab64/Checkpoint.json",
+                                      "Pending":  [
+                                                      "Aprovacao humana das correcoes",
+                                                      "Autorizacao de versionamento",
+                                                      "OP01 build e testes reais"
+                                                  ]
+                                  },
+    "GitLfs":  {
+                   "TrackedLfs":  766,
+                   "ExtensionRulesChecked":  [
+                                                 ".blend",
+                                                 ".dds",
+                                                 ".exr",
+                                                 ".fbx",
+                                                 ".flac",
+                                                 ".hdr",
+                                                 ".jpeg",
+                                                 ".jpg",
+                                                 ".mov",
+                                                 ".mp3",
+                                                 ".mp4",
+                                                 ".ogg",
+                                                 ".png",
+                                                 ".psd",
+                                                 ".tga",
+                                                 ".uasset",
+                                                 ".ubulk",
+                                                 ".uexp",
+                                                 ".umap",
+                                                 ".uptnl",
+                                                 ".wav"
+                                             ],
+                   "AssetsChecked":  766,
+                   "ContentHashesChecked":  true,
+                   "Problems":  [
+
+                                ]
+               },
+    "DocumentationPowerShell":  {
+                                    "Notes":  23,
+                                    "DocsScanned":  26,
+                                    "WikiLinks":  163,
+                                    "MarkdownLinks":  7,
+                                    "AssetLinks":  11,
+                                    "FileRefs":  53,
+                                    "Problems":  [
+
+                                                 ]
+                                },
+    "DocumentationPython":  {
+                                "Notes":  23,
+                                "DocsScanned":  26,
+                                "WikiLinks":  163,
+                                "MarkdownLinks":  7,
+                                "AssetLinks":  11,
+                                "FileRefs":  53,
+                                "Problems":  [
+
+                                             ]
+                            },
+    "HistoricalLog":  {
+                          "Mode":  "AnalyzeLog",
+                          "Historical":  true,
+                          "Log":  "Saved\\Logs\\Sprint02-Recovery-Automation-Final.log",
+                          "Report":  {
+                                         "Passed":  true,
+                                         "Filter":  "ProjectArcane.Prototype",
+                                         "MinimumTests":  4,
+                                         "Tests":  [
+                                                       {
+                                                           "Name":  "ProjectArcane.Prototype.Combat.AttributesAndDamage",
+                                                           "Result":  "Success"
+                                                       },
+                                                       {
+                                                           "Name":  "ProjectArcane.Prototype.Combat.CombatantIntegration",
+                                                           "Result":  "Success"
+                                                       },
+                                                       {
+                                                           "Name":  "ProjectArcane.Prototype.EncounterAndLockOn",
+                                                           "Result":  "Success"
+                                                       },
+                                                       {
+                                                           "Name":  "ProjectArcane.Prototype.StrikeWindow",
+                                                           "Result":  "Success"
+                                                       }
+                                                   ],
+                                         "UniqueTests":  4,
+                                         "TotalReportedTests":  4,
+                                         "TotalUniqueTests":  4,
+                                         "QueueCount":  4,
+                                         "QueueValid":  true,
+                                         "EngineExitCode":  0,
+                                         "BlockingError":  false,
+                                         "Counts":  {
+                                                        "Fatal":  0,
+                                                        "Assertion":  0,
+                                                        "Ensure":  0,
+                                                        "ProjectError":  0,
+                                                        "EngineError":  15,
+                                                        "Warning":  5,
+                                                        "UnknownError":  2
+                                                    },
+                                         "OtherErrorLines":  17
+                                     }
+                      },
+    "HistoricalLogStrict":  {
+                                "Mode":  "AnalyzeLog",
+                                "Historical":  true,
+                                "Log":  "Saved\\Logs\\Sprint02-Recovery-Automation-Final.log",
+                                "Report":  {
+                                               "Passed":  false,
+                                               "Filter":  "ProjectArcane.Prototype",
+                                               "MinimumTests":  4,
+                                               "Tests":  [
+                                                             {
+                                                                 "Name":  "ProjectArcane.Prototype.Combat.AttributesAndDamage",
+                                                                 "Result":  "Success"
+                                                             },
+                                                             {
+                                                                 "Name":  "ProjectArcane.Prototype.Combat.CombatantIntegration",
+                                                                 "Result":  "Success"
+                                                             },
+                                                             {
+                                                                 "Name":  "ProjectArcane.Prototype.EncounterAndLockOn",
+                                                                 "Result":  "Success"
+                                                             },
+                                                             {
+                                                                 "Name":  "ProjectArcane.Prototype.StrikeWindow",
+                                                                 "Result":  "Success"
+                                                             }
+                                                         ],
+                                               "UniqueTests":  4,
+                                               "TotalReportedTests":  4,
+                                               "TotalUniqueTests":  4,
+                                               "QueueCount":  4,
+                                               "QueueValid":  true,
+                                               "EngineExitCode":  0,
+                                               "BlockingError":  true,
+                                               "Counts":  {
+                                                              "Fatal":  0,
+                                                              "Assertion":  0,
+                                                              "Ensure":  0,
+                                                              "ProjectError":  0,
+                                                              "EngineError":  15,
+                                                              "Warning":  5,
+                                                              "UnknownError":  2
+                                                          },
+                                               "OtherErrorLines":  17
+                                           }
+                            },
+    "DryRuns":  [
+                    {
+                        "Mode":  "DryRun",
+                        "Label":  "SIMULAÇÃO",
+                        "Configuration":  "DebugGame",
+                        "Executable":  "E:\\UE_5.9\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+                        "Arguments":  [
+                                          "E:\\UE_5.9\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+                                          "MeuProjetoEditor",
+                                          "Win64",
+                                          "DebugGame",
+                                          "-Project=E:\\Projects\\MeuProjeto\\MeuProjeto.uproject",
+                                          "-WaitMutex",
+                                          "-NoHotReloadFromIDE",
+                                          "-MaxParallelActions=2",
+                                          "-Log=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Build-DebugGame-3be4311ddc3147fc845548af6fbfd01b.log"
+                                      ],
+                        "Log":  "E:\\Projects\\MeuProjeto\\Saved\\Automation\\Build-DebugGame-3be4311ddc3147fc845548af6fbfd01b.log",
+                        "LiveCodingPatches":  [
+
+                                              ]
+                    },
+                    {
+                        "Mode":  "DryRun",
+                        "Label":  "SIMULAÇÃO",
+                        "Configuration":  "Development",
+                        "Executable":  "E:\\UE_5.9\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+                        "Arguments":  [
+                                          "E:\\UE_5.9\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+                                          "MeuProjetoEditor",
+                                          "Win64",
+                                          "Development",
+                                          "-Project=E:\\Projects\\MeuProjeto\\MeuProjeto.uproject",
+                                          "-WaitMutex",
+                                          "-NoHotReloadFromIDE",
+                                          "-MaxParallelActions=2",
+                                          "-Log=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Build-Development-7458b6c9f60f4a76a751edce14a314e6.log"
+                                      ],
+                        "Log":  "E:\\Projects\\MeuProjeto\\Saved\\Automation\\Build-Development-7458b6c9f60f4a76a751edce14a314e6.log",
+                        "LiveCodingPatches":  [
+
+                                              ]
+                    },
+                    {
+                        "Mode":  "DryRun",
+                        "Label":  "SIMULAÇÃO",
+                        "Configuration":  "DebugGame",
+                        "Executable":  "E:\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+                        "Arguments":  [
+                                          "E:\\Projects\\MeuProjeto\\MeuProjeto.uproject",
+                                          "\"-ExecCmds=Automation RunTests ProjectArcane.Prototype\"",
+                                          "\"-TestExit=Automation Test Queue Empty\"",
+                                          "-Unattended",
+                                          "-NullRHI",
+                                          "-NoSound",
+                                          "-stdout",
+                                          "-AbsLog=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-DebugGame-859d66185f42426bb4163fc429bd1255\\Automation.log",
+                                          "-ReportExportPath=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-DebugGame-859d66185f42426bb4163fc429bd1255\\Report",
+                                          "-DebugGame"
+                                      ],
+                        "Log":  "E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-DebugGame-859d66185f42426bb4163fc429bd1255\\Automation.log"
+                    },
+                    {
+                        "Mode":  "DryRun",
+                        "Label":  "SIMULAÇÃO",
+                        "Configuration":  "Development",
+                        "Executable":  "E:\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+                        "Arguments":  [
+                                          "E:\\Projects\\MeuProjeto\\MeuProjeto.uproject",
+                                          "\"-ExecCmds=Automation RunTests ProjectArcane.Prototype\"",
+                                          "\"-TestExit=Automation Test Queue Empty\"",
+                                          "-Unattended",
+                                          "-NullRHI",
+                                          "-NoSound",
+                                          "-stdout",
+                                          "-AbsLog=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-Development-0efda0c20494477d9fe910c54d22d81a\\Automation.log",
+                                          "-ReportExportPath=E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-Development-0efda0c20494477d9fe910c54d22d81a\\Report"
+                                      ],
+                        "Log":  "E:\\Projects\\MeuProjeto\\Saved\\Automation\\Tests-Development-0efda0c20494477d9fe910c54d22d81a\\Automation.log"
+                    }
+                ],
+    "SourceEvidence":  [
+                           {
+                               "Path":  "Saved/Automation/Infrastructure-66f63a026ee64e2c962252da33f3327f/Validation.json",
+                               "Sha256":  "5fc07c4dbca3155b7dcbbe2862a1dcdf5dbac2b4a37915121e454128a8df2b59"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/Portable-Final.log",
+                               "Sha256":  "6005a42d22b14a7e0885c08695cda02190ac1b9984c2f9f8bcd8ecb18e58bba7"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/Review-Summary.json",
+                               "Sha256":  "86b79475b1adb76c7afd13fe1a43d87b7f251fc7c3a4d73af687c1b179cdf8cd"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/Lfs.json",
+                               "Sha256":  "7042051843121a44d6ede541464e0398dc6937a4d3a0d57ba664905992ac22b7"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/Docs-PowerShell.json",
+                               "Sha256":  "5e8c48ac63236a151858c670fa730daab9e1a6cb7f194f05d76e0e0cd62d42b7"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/Docs-Python.json",
+                               "Sha256":  "27e5d29ce088f5bcc34cdf27508d7caa6ca492a9f04fcf3cd2c1bd91ed3b78ae"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/HistoricalLog.json",
+                               "Sha256":  "26566732553c2193ae89b6607158686a1ee59e53839c98d46753b91112562071"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/HistoricalLog-Strict.json",
+                               "Sha256":  "b051740675a8d2a41d4f4f83079cf9569af6b81a54fb1206b2ebbb0db5e9e3a0"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/DryRun-Build-Arcane-DebugGame.json",
+                               "Sha256":  "dec84edfb4bd958caa3af47af8ee10aa8139a389116fb76616f72f0fec727a2d"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/DryRun-Build-Arcane-Development.json",
+                               "Sha256":  "90e592b15558b56708d38aaa0ad081eef89a9cff28ff7ad1f00464fae2d682b4"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/DryRun-Test-ArcaneNative-DebugGame.json",
+                               "Sha256":  "587592b6263204f2ee0a0eb4ea82ec24f8b30366cc30560b4bae521ef6262fae"
+                           },
+                           {
+                               "Path":  "Saved/Reviews/PRE03-INFRA-Windows/DryRun-Test-ArcaneNative-Development.json",
+                               "Sha256":  "096ebd3ec6b746fe02db075df442cbca50a4781383ff120d349b9c541e630b62"
+                           }
+                       ],
+    "OperationalPrerequisite":  "OP01 exige build convencional do projeto principal e testes reais antes da Sprint 03, mediante autorização própria.",
+    "ReceiptRenewal":  "Recibos anteriores precisam ser renovados pelo novo formato canônico de fingerprint. Recibos reais Development e DebugGame estavam ausentes na revisão.",
+    "ApprovedClosure":  {
+                            "Verdict":  "DOCUMENTED",
+                            "ExitCode":  0,
+                            "TaskId":  "PRE03-INFRA",
+                            "State":  "Concluída",
+                            "Owner":  "Implementação Antigravity/Gemini Helium. Revisão e correções Windows por Codex.",
+                            "Branch":  "`fix/pre-sprint-03-infrastructure`",
+                            "Checkpoint":  "Saved/Checkpoints/PRE03-INFRA-20261224T052754-78cc1f5d/Checkpoint.json",
+                            "Missing":  [
+
+                                        ],
+                            "Inconsistencies":  [
+
+                                                ],
+                            "Warnings":  [
+
+                                         ],
+                            "TechnicalCorrectnessCertified":  false,
+                            "Notice":  "Validação puramente documental/determinística. Não certifica correção técnica nem substitui revisão humana."
+                        },
+    "ApprovedCheckpoint":  {
+                               "Path":  "Saved/Checkpoints/PRE03-INFRA-20261224T052754-78cc1f5d/Checkpoint.json",
+                               "CreatedUtc":  "2026-12-24T05:27:54.4470660Z",
+                               "Head":  "047fe6af0ef6db78d9220c8edb5a8426de399f50",
+                               "Complete":  true,
+                               "Mode":  "Lightweight",
+                               "FileCount":  14,
+                               "CopiedBytes":  0
+                           }
+}

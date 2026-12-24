@@ -27,3 +27,7 @@ A Sprint 02 foi encerrada por decisão do desenvolvedor em 24/12/2026. Débitos 
 ## Correções pré-Sprint 03
 
 [[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura|PRE03-INFRA]] registra correções pontuais de automação, validação documental, checkpoints leves, protocolo multi-IA e testes portáteis Python após a auditoria independente.
+
+A [[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura#Revisão técnica Windows|revisão Windows]] reproduziu e corrigiu falhas de fixtures, recibos, logs, timeout, seleção do Python, campos de encerramento e equivalência de fingerprints. Foram aprovadas 56 verificações PowerShell 5.1 e 14 testes Python, com 766 objetos Git LFS íntegros. A nota registra os códigos esperados de rejeição, o log histórico e as pendências de recibos reais em OP01.
+
+Deryk aprovou a revisão PRE03-INFRA e autorizou encerramento, commit, publicação e integração à main. Os resultados individuais foram preservados em [evidências PRE03-INFRA](<Evidencias PRE03-INFRA.json>). OP01 permanece pré-requisito operacional antes da Sprint 03 e inclui renovar os recibos devido ao novo formato de fingerprint.

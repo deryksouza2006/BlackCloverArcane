@@ -42,6 +42,8 @@ DT08 a DT10 foram constatadas no código e mantidas no encerramento da Sprint 02
 | DT17 | Implementação existente | Checkpoints operacionais `Lightweight` por padrão (`Full` sob demanda) e utilitários portáteis Python 3 stdlib para Linux Mint/Windows. | `PRE03-INFRA`, 24/12/2026; evitar cópia desnecessária de binários e suportar revisão fora do Windows. |
 | DT18 | Implementação existente | Recibos de build separados por configuração (`Development`/`DebugGame`), preservação de logs/exit code em falha, fingerprint LF com `Config/*.ini` e diagnóstico somente leitura de patches Live Coding. | `PRE03-INFRA`, 24/12/2026; correções da auditoria independente. |
 
+A revisão Windows de PRE03-INFRA uniformizou o fingerprint Python/PowerShell por registros UTF-8 de caminho, NUL, SHA-256 e LF, em ordem ordinal UTF-16. A serialização JSON anterior produzia hashes diferentes para o mesmo projeto. Recibos com fingerprint antigo exigem renovação por build autorizado. O timeout preserva streams e usa código `124`. Evidências e limites em [[09 - Testes e Bugs/PRE03-INFRA - Correcoes de Infraestrutura#Revisão técnica Windows|revisão técnica]].
+
 ## Classificação e revisão
 
 Requisito aprovado registra decisão do diretor. Proposta técnica registra desenho em avaliação. Implementação existente identifica código/configuração constatados. Implementação validada exige revisão, ambiente e evidência delimitados. Pendência conserva decisão ou verificação em aberto. Funcionalidade futura segue o roadmap. A classificação Aprovado dos registros originais equivale a requisito aprovado. Detalhes provisórios conservam essa condição no texto.

@@ -135,12 +135,19 @@ function Invoke-ArcaneNative([string]$File, [string[]]$Arguments, [string]$Worki
         if (!$process.Start()) { throw "Falha ao iniciar $File" }
         $stdout = $process.StandardOutput.ReadToEndAsync()
         $stderr = $process.StandardError.ReadToEndAsync()
-        if (!$process.WaitForExit($TimeoutSeconds * 1000)) {
+        $timedOut = !$process.WaitForExit($TimeoutSeconds * 1000)
+        if ($timedOut) {
             Stop-ArcaneOwnedProcessTree $process
-            throw "Tempo limite excedido em $File (PID $($process.Id)). Árvore iniciada pelo script encerrada."
+            if (!$process.WaitForExit(10000)) { throw "Não foi possível encerrar o processo iniciado: $File (PID $($process.Id))." }
         }
         $process.WaitForExit()
-        [pscustomobject]@{ ExitCode = $process.ExitCode; StdOut = $stdout.Result; StdErr = $stderr.Result }
+        $exitCode = $process.ExitCode
+        $errorText = $stderr.Result
+        if ($timedOut) {
+            $exitCode = 124
+            $errorText += "`nTempo limite excedido em $File (PID $($process.Id)). Árvore iniciada pelo script encerrada."
+        }
+        [pscustomobject]@{ ExitCode = $exitCode; StdOut = $stdout.Result; StdErr = $errorText; TimedOut = $timedOut }
     } finally { $process.Dispose() }
 }
 
@@ -164,13 +171,16 @@ function Get-ArcaneFingerprint($Project) {
             Where-Object { $_.Extension.ToLowerInvariant() -eq '.ini' })
     }
     $allFiles = @($sourceFiles) + @($configFiles) + @(Get-Item -LiteralPath $Project.File)
-    $entries = @($allFiles | ForEach-Object {
-        [pscustomobject]@{
-            Path = Get-ArcaneRelativePath $Project.Root $_.FullName
-            Sha256 = Get-ArcaneNormalizedHash $_.FullName $true
-        }
-    } | Sort-Object Path)
-    $bytes = [Text.Encoding]::UTF8.GetBytes(($entries | ConvertTo-Json -Compress))
+    $entries = New-Object 'Collections.Generic.SortedDictionary[string,string]' ([StringComparer]::Ordinal)
+    foreach ($file in $allFiles) {
+        $entries.Add((Get-ArcaneRelativePath $Project.Root $file.FullName), (Get-ArcaneNormalizedHash $file.FullName $true))
+    }
+    # Formato compartilhado com Python: UTF-8 de caminho + NUL + SHA256 + LF, ordem ordinal.
+    $canonical = New-Object Text.StringBuilder
+    foreach ($entry in $entries.GetEnumerator()) {
+        $canonical.Append($entry.Key).Append([char]0).Append($entry.Value).Append("`n") | Out-Null
+    }
+    $bytes = [Text.Encoding]::UTF8.GetBytes($canonical.ToString())
     $hash = [Security.Cryptography.SHA256]::Create()
     try { return ([BitConverter]::ToString($hash.ComputeHash($bytes))).Replace('-', '').ToLowerInvariant() }
     finally { $hash.Dispose() }
@@ -240,10 +250,13 @@ function Test-ArcaneBuildReceipt($Project, [string]$Configuration, [string]$Fing
     $recHash = Get-ArcaneProperty $receipt 'BinarySha256'
     $recExit = Get-ArcaneProperty $receipt 'ExitCode'
     $recSucceeded = Get-ArcaneProperty $receipt 'Succeeded'
-    if ($null -eq $recConfig -or $null -eq $recFp -or $null -eq $recExit) {
+    $schema = Get-ArcaneProperty $receipt 'SchemaVersion'
+    $validExit = ($recExit -is [int]) -or ($recExit -is [long] -and $recExit -ge [int]::MinValue -and $recExit -le [int]::MaxValue)
+    $validSuccess = ($null -eq $recSucceeded -and $schema -ne 2) -or ($recSucceeded -is [bool])
+    if ($recConfig -isnot [string] -or $recFp -isnot [string] -or !$validExit -or !$validSuccess) {
         return [pscustomobject]@{
             Status = 'InvalidReceipt'; IsCurrent = $false; ReceiptPath = $selectedPath
-            Configuration = $Configuration; Message = 'Recibo incompleto (campos obrigatórios ausentes).'
+            Configuration = $Configuration; Message = 'Recibo incompleto ou campos com tipos inválidos.'
         }
     }
     if ([string]$recConfig -ne $Configuration) {
@@ -349,7 +362,7 @@ function ConvertTo-ArcaneLogCategory([string]$Line) {
     if ($Line -match 'Assertion failed:|check\(|checkf\(') { return 'Assertion' }
     if ($Line -match 'Ensure condition failed:|NVAPI_OK') { return 'Ensure' }
     if ($Line -match 'LogArcane\w*:\s*(?:Error|Fatal):|Source[/\\]MeuProjeto[/\\]Arcane.*:\s*error\b') { return 'ProjectError' }
-    if ($Line -match 'LogAIAssistant:|LogAutomationTest:\s*Error:\s*Condition failed|LogGameplayAbilities:\s*Warning:') { return 'EngineError' }
+    if ($Line -match 'LogAIAssistant:\s*Error:|LogAutomationTest:\s*Error:\s*Condition failed') { return 'EngineError' }
     if ($Line -match ':\s*Warning:') { return 'Warning' }
     if ($Line -match ':\s*Error:') { return 'UnknownError' }
     if ($Line -match 'Test Completed\. Result=') { return 'TestResult' }

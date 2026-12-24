@@ -126,6 +126,21 @@ class TestCheckpointAndFingerprint(unittest.TestCase):
             with self.assertRaises(ValueError):
                 arcane_checkpoint.save_checkpoint(p, "T3", "tester", "Out", files=["../fora.txt"])
 
+    def test_fingerprint_canonical_order_unicode_and_uppercase_ini(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "Source").mkdir()
+            (p / "Config").mkdir()
+            contents = {"Source/a.cpp": b"a\r\n", "Source/Z.cpp": b"z\n", "Source/Café.cpp": b"u\n", "Config/Test.INI": b"c\n"}
+            for relative, data in contents.items():
+                (p / relative).write_bytes(data)
+            records = []
+            for relative in sorted(contents, key=lambda item: item.encode("utf-16-be")):
+                normalized = contents[relative].replace(b"\r\n", b"\n")
+                records.append(f"{relative}\0{hashlib.sha256(normalized).hexdigest()}\n")
+            canonical = "".join(records).encode("utf-8")
+            self.assertEqual(arcane_checkpoint.compute_fingerprint(p), hashlib.sha256(canonical).hexdigest())
+
 
 class TestTaskClosureValidator(unittest.TestCase):
     def _make_base_task(self, p: Path, state: str, extra: dict | None = None) -> Path:
@@ -141,6 +156,8 @@ class TestTaskClosureValidator(unittest.TestCase):
             "Branch": "main",
             "Commit-base": "abc1234",
             "Arquivos modificados": "Scripts/README.md",
+            "Decisões técnicas relevantes": "Nenhuma",
+            "Problemas encontrados": "Nenhum",
             "Testes executados": "Unit tests aprovados",
             "Resultados e evidências": "exit 0 em Scripts/test_arcane_portable.py",
             "Pendências": "Nenhuma",
@@ -189,6 +206,18 @@ class TestTaskClosureValidator(unittest.TestCase):
             (p / "Saved" / "Checkpoints" / "T1.json").write_text(json.dumps({"TaskId": "T1", "Complete": False}), encoding="utf-8")
             rep, code = validate_task_closure.validate_task_closure(tf, p, skip_git=True)
             self.assertEqual((rep["Verdict"], code), ("INCONSISTENT", 2))
+
+    def test_mandatory_decisions_and_problems_and_utf8_bom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            task = self._make_base_task(p, "Concluída")
+            task.write_text(task.read_text(encoding="utf-8"), encoding="utf-8-sig")
+            self.assertEqual(validate_task_closure.validate_task_closure(task, p, skip_git=True)[1], 0)
+            for field in ("Decisões técnicas relevantes", "Problemas encontrados"):
+                task = self._make_base_task(p, "Concluída", {field: ""})
+                report, code = validate_task_closure.validate_task_closure(task, p, skip_git=True)
+                self.assertEqual(code, 1)
+                self.assertTrue(any(field in item for item in report["Missing"]))
 
 
 class TestPowerShellStaticChecks(unittest.TestCase):

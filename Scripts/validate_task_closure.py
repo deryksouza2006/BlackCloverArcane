@@ -35,8 +35,10 @@ REQUIRED_FIELDS = [
     "Branch",
     "Commit-base",
     "Arquivos modificados",
+    "Decisões técnicas relevantes",
     "Testes executados",
     "Resultados e evidências",
+    "Problemas encontrados",
     "Pendências",
     "Próxima ação recomendada",
     "Checkpoint",
@@ -83,7 +85,7 @@ def git_output(root: Path, *args: str) -> str:
 
 
 def parse_task_file(task_path: Path) -> tuple[dict[str, str], str]:
-    text = task_path.read_text(encoding="utf-8")
+    text = task_path.read_text(encoding="utf-8-sig")
     fields: dict[str, str] = {}
     if task_path.suffix.lower() == ".json":
         raw = json.loads(text)

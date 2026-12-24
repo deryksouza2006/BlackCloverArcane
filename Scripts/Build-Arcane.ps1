@@ -8,6 +8,8 @@ param(
 )
 . "$PSScriptRoot/Arcane.Common.ps1"
 $operation = $null
+$before = $null
+$head = $null
 try {
     $project = Get-ArcaneProject $ProjectRoot $ProjectFile
     $engine = Get-ArcaneEngine $project $EngineRoot
@@ -97,6 +99,22 @@ try {
     } | ConvertTo-Json -Depth 5
     exit 0
 } catch {
-    [pscustomobject]@{ Succeeded = $false; Error = $_.Exception.Message; ExitCode = 2 } | ConvertTo-Json -Depth 4
+    $failure = $_.Exception.Message
+    if ($operation -and $before) {
+        # Falhas de inicialização do processo e pós-validação também invalidam recibos anteriores.
+        [IO.File]::AppendAllText($streamLog, "`n=== AUTOMATION ERROR ===`n$failure`n", (New-Object Text.UTF8Encoding($false)))
+        if (!(Test-Path -LiteralPath $log)) {
+            [IO.File]::WriteAllText($log, $failure, (New-Object Text.UTF8Encoding($false)))
+        }
+        $failedReceipt = [pscustomobject]@{
+            SchemaVersion = 2; Succeeded = $false; CompletedUtc = [DateTime]::UtcNow.ToString('o')
+            Head = $head; SourceFingerprint = $before; Configuration = $Configuration
+            Binary = $null; BinarySha256 = $null; ExitCode = 2; Reason = $failure
+            Log = $log; StreamLog = $streamLog; LiveCodingPatches = $patches
+        }
+        Write-ArcaneJson (Get-ArcaneBuildReceiptPath $project $Configuration) $failedReceipt
+        Write-ArcaneJson (Join-Path $automationDir 'BuildReceipt.json') $failedReceipt
+    }
+    [pscustomobject]@{ Succeeded = $false; Error = $failure; ExitCode = 2 } | ConvertTo-Json -Depth 4
     exit 2
 } finally { if ($operation) { $operation.Dispose() } }

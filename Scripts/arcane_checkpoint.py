@@ -50,8 +50,8 @@ def compute_fingerprint(root: Path) -> str:
 
     config_dir = root / "Config"
     if config_dir.is_dir():
-        for path in config_dir.rglob("*.ini"):
-            if path.is_file():
+        for path in config_dir.rglob("*"):
+            if path.is_file() and path.suffix.lower() == ".ini":
                 rel = path.relative_to(root).as_posix()
                 entries.append({"Path": rel, "Sha256": normalized_sha256(path, normalize_lf=True)})
 
@@ -60,8 +60,9 @@ def compute_fingerprint(root: Path) -> str:
         rel = uprojects[0].relative_to(root).as_posix()
         entries.append({"Path": rel, "Sha256": normalized_sha256(uprojects[0], normalize_lf=True)})
 
-    entries.sort(key=lambda item: item["Path"])
-    payload = json.dumps(entries, separators=(",", ":")).encode("utf-8")
+    # StringComparer.Ordinal no PowerShell ordena unidades UTF-16.
+    entries.sort(key=lambda item: item["Path"].encode("utf-16-be"))
+    payload = "".join(f'{item["Path"]}\0{item["Sha256"]}\n' for item in entries).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
