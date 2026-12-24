@@ -1,0 +1,10 @@
+# Contexto operacional usa fontes e notas ativas
+Saved/
+Intermediate/
+Binaries/
+DerivedDataCache/
+.vs/
+Docs/.obsidian/
+Docs/.stversions/
+Docs/.trash/
+Docs/.stfolder/

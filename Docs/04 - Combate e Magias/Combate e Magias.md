@@ -1,5 +1,9 @@
 # Combate e magias
 
+## Implementação existente no protótipo
+
+Sprints 01 e 02 encerradas por decisão do desenvolvedor. Movimento/targeting e atributos/acertos/dano têm evidências históricas na [[09 - Testes e Bugs/Rastreabilidade V0.1|matriz]]. A [[06 - Arquitetura Tecnica/Arquitetura Tecnica#Inicialização GAS e observação|arquitetura implementada]] descreve contratos. A [[09 - Testes e Bugs/Sprint 02 - Fundacao de Combate|nota da 02]] registra fórmula e controles. Ataques animados/combos estão planejados na 03 com autorização futura. As próximas seções registram requisitos aprovados da visão final.
+
 ## Combate
 
 **Aprovado.** Duelos em arenas 3D no cenário de exploração. O formato principal é 1v1 com até dois personagens de suporte.

@@ -36,3 +36,6 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Configuração local dos scripts e relatórios privados
+/Scripts/Arcane.local.json

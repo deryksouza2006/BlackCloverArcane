@@ -1,5 +1,10 @@
 # Índice do projeto
 
+- [[00 - Visao Geral/Estado Atual|Estado Atual e handoff]]
+- [[07 - Agentes IA/Operacao e Colaboracao|Protocolo de sprints e colaboração]]
+- [[09 - Testes e Bugs/Rastreabilidade V0.1|Rastreabilidade da V0.1]]
+- [[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Sprint 02.5 e validações]]
+
 - [[00 - Visao Geral/Visao Geral|Visão geral]]
 - [[01 - Game Design/Game Design|Game design]]
 - [[02 - Universo e Historia/Universo e Historia|Universo e história]]
@@ -18,5 +23,7 @@
 - [[00 - Visao Geral/Visao Geral|Resumo executivo]]
 - [[08 - Roadmap/Backlog por Sprint|Backlog por sprint]]
 - [[09 - Testes e Bugs/Sprint 01 - Arena e Lock-on|Sprint 01 — arena e lock-on]]
+- [[09 - Testes e Bugs/Sprint 02 - Fundacao de Combate|Sprint 02 — fundação de combate]]
+- [[09 - Testes e Bugs/Incidente Sprint 02|Incidente da Sprint 02]]
 - [[09 - Testes e Bugs/Prototipo V0.1|Escopo e critérios de aceitação da V0.1]]
 - [[10 - Decisoes Tecnicas/Requisitos Pendentes|Registro de requisitos pendentes]]

@@ -1,43 +1,35 @@
 # Agentes IA
 
-Voltar ao [[Indice|índice do projeto]].
-
-As diretrizes completas estão no arquivo `AGENTS.md` na raiz do projeto.
-
-- **Ambiente.** Unreal Engine 5.9 no Windows, com C++, Blueprints e Unreal MCP. Use Git Bash como terminal padrão, Git e Git LFS para versionamento, e Obsidian com Syncthing para a documentação.
-- **Desenvolvimento.** Consulte as notas pertinentes antes de implementar. Reserve C++ para sistemas centrais e lógica complexa. Use Blueprints para configuração, animações, integração visual e especializações. Priorize módulos reutilizáveis e orientados a dados, evite duplicação e ciclos e preserve os recursos existentes dentro do escopo aprovado.
-- **Validação.** Compile alterações relevantes em C++, valide mudanças feitas pelo MCP e execute testes quando aplicáveis. Apresente evidências e registre erros, limitações e pendências.
-- **Git.** Verifique o estado do repositório antes de editar, preserve o trabalho de outros agentes e use LFS para assets binários. Commits, pushes e operações destrutivas exigem autorização.
-- **Conhecimento.** Consulte apenas a documentação necessária, registre decisões técnicas e suas razões e atualize as notas quando uma implementação mudar uma decisão. Esclareça dúvidas relevantes e requisitos ausentes.
-- **Delegação.** Use subagentes somente mediante solicitação explícita ou aprovação. Distribua tarefas independentes, evite edições simultâneas no mesmo recurso e mantenha os relatórios breves. O agente principal integra e valida o trabalho.
-- **Segurança.** Mantenha credenciais fora do Git e da documentação, preserve o acesso privado ao MCP e obtenha autorização antes de excluir arquivos importantes.
+Regras permanentes ficam em AGENTS.md. O [[07 - Agentes IA/Operacao e Colaboracao|protocolo]] define tarefas, recuperação e colaboração entre clientes. Comece pela tarefa e pelo [[00 - Visao Geral/Estado Atual|Estado Atual]].
 
 ## Perfis especializados do Codex
 
-O Codex CLI 0.179.0 carrega os perfis do projeto em `.codex/agents/`. Cada perfil segue o `AGENTS.md` da raiz. O arquivo `.codex/config.toml` limita a sessão a dois subagentes simultâneos além do agente principal. No modo V1, `max_depth = 1` impede que subagentes criem outros agentes. No V2 essa opção não se aplica, por isso os perfis também instruem cada subagente a trabalhar sem delegar.
+Os sete perfis em .codex/agents preservam responsabilidades específicas e herdam modelo/esforço da sessão. O principal escolhe explicitamente por complexidade quando necessário e registra no contrato. A alteração vale para carregamentos posteriores do cliente. Agentes já iniciados precisam receber o contrato atualizado.
 
-| Perfil | Modelo e esforço | Responsabilidade e limite |
-| --- | --- | --- |
-| `architect` | GPT-6.2 Sol · High | Planeja a arquitetura e revisa dependências. Implementação exige autorização no escopo da tarefa. |
-| `gameplay` | GPT-6.2 Sol · High | Implementa sistemas aprovados em C++ e Blueprints e valida as mudanças. Preserva mecânicas fora do escopo. |
-| `unreal` | GPT-6.2 Sol · High | Usa o Unreal MCP para inspecionar, criar e configurar Blueprints e assets autorizados. Valida o resultado no editor. |
-| `world_designer` | GPT-6.2 Sol · Medium | Organiza exploração, mapas, NPCs e missões a partir do design documentado. Edições no mapa exigem autorização no escopo. |
-| `technical_artist` | GPT-6.2 Sol · High | Trabalha com materiais, shaders, animações, Niagara e otimização visual. Preserva a lógica de gameplay. |
-| `qa` | GPT-6.2 Sol · Medium | Executa testes, investiga bugs e mede regressões e desempenho. Corrige recursos somente quando a tarefa inclui essa autorização. |
-| `documentation` | GPT-6 Luna · Medium | Atualiza as notas do Obsidian e registra decisões técnicas confirmadas. Atua em `Docs/`. |
-
-## Como invocar
-
-Abra uma sessão do Codex CLI na raiz confiável do projeto. Peça ao agente principal para delegar pelo nome e informe o escopo. Use `/subagents` para acompanhar as sessões. O Unreal MCP precisa estar disponível na sessão principal que delegar uma tarefa de editor.
-
-| Perfil | Exemplo de pedido ao agente principal |
+| Perfil | Responsabilidade atribuída |
 | --- | --- |
-| `architect` | Peça ao `architect` para revisar as dependências do módulo indicado e listar os riscos. |
-| `gameplay` | Delegue ao `gameplay` a implementação do sistema aprovado descrito na nota indicada. |
-| `unreal` | Peça ao `unreal` para inspecionar o Blueprint indicado usando o Unreal MCP e relatar a configuração atual. |
-| `world_designer` | Peça ao `world_designer` para revisar o mapa e as missões indicadas com base nas notas de design. |
-| `technical_artist` | Peça ao `technical_artist` para avaliar os materiais e o desempenho visual da cena indicada. |
-| `qa` | Peça ao `qa` para executar os testes indicados e registrar evidências de regressão. |
-| `documentation` | Delegue ao `documentation` o registro da decisão aprovada na nota indicada. |
+| architect | Arquitetura, contratos e dependências. Implementação depende do escopo. |
+| gameplay | Regras C++ e testes. Assets exigem atribuição explícita. |
+| unreal | MCP e configuração dos Blueprints/mapas reservados. |
+| qa | Evidências, regressões e medições autorizadas. |
+| documentation | Notas, links, decisões e handoff. |
+| technical_artist | Materiais, animações e efeitos reservados. |
+| world_designer | Planejamento e recursos de mundo autorizados. |
 
-Referências oficiais: [Subagentes do Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) e [esquema do Codex CLI 0.179.0](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/core/config.schema.json).
+.codex/config.toml limita a dois subagentes simultâneos além do principal. max_depth 1 cobre o mecanismo que o suporta. AGENTS também proíbe delegação recursiva para clientes que não a impõem tecnicamente. Um agente detém a engine por vez.
+
+## Modelo, esforço e consulta seletiva
+
+Use esforço baixo em rotinas delimitadas, médio em implementação/revisão comum e alto em diagnóstico difícil ou mudanças estruturais. Escolha modelos disponíveis no cliente/conta. Registre mudanças e avalie duração, retrabalho e qualidade antes de generalizar preferências. Delegação depende de autorização e benefício concreto.
+
+Leia notas/seções pertinentes. .rgignore exclui históricos Syncthing, caches e Saved das buscas normais. Logs entram por caminho explícito em diagnóstico. No MCP, descubra ferramentas pertinentes e limite as saídas ao objetivo.
+
+## Métricas disponíveis
+
+Codex CLI 0.179.0 foi confirmado localmente. O JSONL observado contém token_usage_record com usage incremental, response_id, turn_id e modelo, além de turn_context com esforço. task_complete pode informar duration_ms. O coletor em Scripts/Measure-ArcaneAIUsage.ps1 deduplica respostas e mantém ausências desconhecidas. Aprovação humana fica no contrato.
+
+Históricos incluem clientes de outras versões. O relatório conserva as versões observadas. Conteúdo de mensagens e limites de plano são descartados. Consulte o protocolo e Scripts/README.md para atribuição e interpretação.
+
+Referências oficiais consultadas na auditoria de 23/12/2026, [modo não interativo](https://learn.chatgpt.com/docs/non-interactive-mode) e [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents). A Sprint 02.5 verifica o formato local instalado.
+
+[[Indice|Índice]]

@@ -1,56 +1,37 @@
 # Diretrizes para agentes no MeuProjeto
 
-## Ambiente
+## Entrada e contexto
 
-- Use Unreal Engine 5.9 em uma estação de desenvolvimento Windows.
-- Trabalhe com uma arquitetura híbrida de C++ e Blueprints.
-- Use o Unreal MCP para operações no editor.
-- Use Git e Git LFS para versionamento.
-- Use Obsidian e Syncthing para a documentação compartilhada.
-- Use Git Bash como terminal padrão.
+- Leia `Docs/00 - Visao Geral/Estado Atual.md`, confira o Git e localize a tarefa no backlog.
+- Consulte somente as notas, decisões e fontes vinculadas à tarefa. A leitura integral do vault é reservada às auditorias autorizadas.
+- Use `rg` com as exclusões de `.rgignore`. Históricos Syncthing, caches e Saved entram apenas em investigações direcionadas.
+- Use Unreal Engine 5.9.0 no Windows, Git Bash como terminal padrão e scripts PowerShell para automação local.
 
-## Regras de desenvolvimento
+## Desenvolvimento e segurança
 
-- Consulte a documentação relevante em `Docs/` antes de implementar uma tarefa.
-- Use C++ para sistemas centrais e lógica complexa.
-- Use Blueprints para configurações, animações, integração visual e especializações de classes.
-- Priorize uma arquitetura modular, reutilizável e orientada a dados.
-- Evite dependências circulares e código duplicado.
-- Preserve os recursos existentes.
-- Mantenha a implementação dentro do escopo aprovado.
+- Siga o GDD e o escopo autorizado. Preserve trabalho local, recursos existentes e alterações de outros responsáveis.
+- Use C++ nas regras centrais e Blueprints na configuração e apresentação. Priorize dados, eventos, modularidade e reutilização.
+- Código e assets têm o Git como fonte de verdade, com binários em Git LFS. Documentação compartilhada fica em Docs pelo Obsidian e Syncthing.
+- Commits, pushes, restaurações destrutivas e exclusão de arquivos importantes exigem autorização.
+- Credenciais ficam fora do Git e das notas. Mantenha o Unreal MCP privado e preserve configurações globais.
 
-## Regras de validação
+## Unreal e validação
 
-- Compile após alterações relevantes em C++.
-- Valide as alterações efetuadas pelo Unreal MCP.
-- Execute testes quando aplicáveis.
-- Apresente evidências antes de declarar uma funcionalidade concluída.
-- Documente erros, limitações e pendências.
+- Um agente por vez detém o editor. Registre responsável e reserva de mapas e Blueprints antes das edições.
+- Use Unreal MCP nas operações do editor e descubra somente as ferramentas pertinentes. Registre indisponibilidade e alternativas.
+- Live Coding é proibido para alterações estruturais, incluindo classes refletidas, propriedades, herança e assinaturas.
+- Prefira build convencional com editor fechado. Salve assets e confira gravações pendentes antes de fechar. Avise antes de abrir novas instâncias ou janelas em tela cheia.
+- Limite builds inicialmente a duas ações paralelas. Execute uma operação pesada por vez, incluindo editor, build e testes externos.
+- Confira correspondência entre fontes e binário. Após alterações relevantes em C++, compile e execute os testes pertinentes conforme autorização.
+- Revise referências, timers, delegates e ciclo de vida. Inclua encerramento de componentes na validação quando aplicável.
+- Registre separadamente evidência histórica, execução atual, simulação e validação humana. Resultado de periférico físico exige teste real.
+- Preserve checkpoint após etapas funcionais e antes de interrupções. Em crash, siga o protocolo focado nos arquivos envolvidos.
 
-## Versionamento
+## Coordenação e encerramento
 
-- Revise o estado do Git antes de modificar arquivos.
-- Use Git LFS para assets binários.
-- Preserve as alterações de outros agentes.
-- Obtenha autorização antes de fazer commits, pushes ou operações destrutivas.
-
-## Gestão de conhecimento
-
-- Consulte apenas os documentos necessários para cada tarefa, economizando contexto.
-- Atualize a documentação quando uma implementação alterar uma decisão técnica.
-- Registre as decisões técnicas e seus motivos.
-- Baseie-se nos requisitos documentados. Solicite esclarecimento se faltar um requisito ou houver uma dúvida relevante.
-
-## Subagentes
-
-- Delegue somente quando houver solicitação explícita ou aprovação.
-- Priorize tarefas independentes.
-- Evite alterações simultâneas no mesmo arquivo, Blueprint ou mapa.
-- Retorne relatórios objetivos e resumidos.
-- O agente principal é responsável pela integração e pela validação final.
-
-## Segurança
-
-- Mantenha credenciais fora do Git e da documentação.
-- Mantenha o servidor Unreal MCP restrito ao acesso privado.
-- Obtenha autorização antes de excluir arquivos importantes.
+- Use o protocolo de sete etapas e o contrato em `Docs/07 - Agentes IA/Operacao e Colaboracao.md`.
+- Delegue apenas com solicitação ou aprovação e benefício concreto. Limite a dois subagentes simultâneos. Subagentes estão proibidos de delegar.
+- Atribua arquivos exclusivos e dependências antes de delegar. O principal integra e valida, evitando sobreposição no mesmo arquivo ou asset.
+- Selecione modelo disponível e esforço por complexidade. Rotina delimitada usa esforço baixo, implementação e revisão comuns usam médio, problemas estruturais e diagnóstico difícil usam alto. Registre a seleção e eleve mediante evidência de necessidade.
+- Perfis herdam modelo e esforço da sessão, salvo seleção explícita na tarefa. Disponibilidade depende do cliente e da conta.
+- Relate resultado, arquivos, evidências e pendências de forma concisa. Atualize Estado Atual, decisões e handoff ao interromper ou concluir.

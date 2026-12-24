@@ -1,16 +1,43 @@
 # Roadmap
 
-## Roadmap proposto
+## Roadmap aprovado em 24/12/2026
 
-O escopo da V0.1 e a visão do produto estão aprovados no [[01 - Game Design/Game Design|GDD oficial]]. A ordem das fases abaixo é uma proposta de execução sem compromisso de datas.
+Deryk definiu a sequência na autorização da Sprint 02.5. O escopo de produto permanece no [[01 - Game Design/Game Design|GDD V1.0]]. Datas/capacidade continuam em PT05. Consulte [[08 - Roadmap/Backlog por Sprint|backlog]] e [[09 - Testes e Bugs/Rastreabilidade V0.1|rastreabilidade]].
 
-| Fase | Foco | Evidência de saída proposta |
-| --- | --- | --- |
-| V0.1 · Protótipo de combate | Uma arena e dois combatentes provisórios. Três sprints cobrem fundamentos, regras de combate e integração com validação. | Ciclo de duelo repetível, resultados dos testes automatizados e relatório de desempenho conforme [[09 - Testes e Bugs/Prototipo V0.1|critérios da V0.1]]. |
-| Expansão do combate | Evoluir a luta com as mecânicas avançadas, magia, suportes, transformações e IA, em incrementos priorizados após a V0.1. | Duelos representativos com as mecânicas priorizadas e avaliação do impacto no desempenho. |
-| Integração de campanha e exploração | Conectar regiões, encontros e missões. Introduzir progressão e salvamento, seguindo as aprovações de narrativa e elenco. | Trecho jogável de exploração e campanha com encontro no cenário, progresso e retomada após carregamento. |
-| Produção e acabamento | Completar conteúdo e modos. Integrar arte, áudio, localização e interface, com testes e otimização para Windows. | Validação dos modos, dos controles, do funcionamento offline e da meta de desempenho da visão final. |
+## Sprint 01 — Arena, movimentação, câmera e lock-on
 
-O [[08 - Roadmap/Backlog por Sprint|backlog]] detalha somente as sprints da V0.1. O planejamento das fases seguintes depende dos resultados do protótipo e das [[10 - Decisoes Tecnicas/Requisitos Pendentes|decisões pendentes]].
+Encerrada. Quinn/Manny, exploração e combate, entrada e câmera. Referência estável 5f7ae4a. [[09 - Testes e Bugs/Sprint 01 - Arena e Lock-on|Registro e aprovação]].
 
-[[Indice|Índice do projeto]]
+## Sprint 02 — Atributos, GAS, hitboxes e dano
+
+Encerrada por decisão do desenvolvedor. Atributos, efeitos, contatos reais e derrota. Evidências históricas e débitos em [[09 - Testes e Bugs/Sprint 02 - Fundacao de Combate|Sprint 02]].
+
+## Sprint 02.5 — Infraestrutura e produtividade
+
+Entrega aprovada por Deryk em 24/12/2026 após validação técnica leve e revisão da entrega. Documentação, protocolo, contexto, automações e colaboração multi-IA. Versionamento local autorizado, com integração/envio sujeitos à aprovação posterior. [[09 - Testes e Bugs/Sprint 02.5 - Infraestrutura|Registro]].
+
+## Sprint 03 — Ataques animados e combos terrestres
+
+Futura. Animações provisórias, janelas e encadeamento/interrupção de combo. Depende do [[00 - Visao Geral/Estado Atual#Pré-requisito da Sprint 03|pré-requisito operacional]] e de autorização. CA06, CA07 e CA14.
+
+## Sprint 04 — Defesa, esquiva e dash
+
+Futura. Regras configuráveis, controles e automação proporcional. CA08 a CA10 e CA14.
+
+## Sprint 05 — Inteligência artificial do adversário
+
+Futura. Adversário local básico solicita ações pelas regras disponíveis. Tecnologia depende de PT01. CA11 e CA14.
+
+## Sprint 06 — HUD e finalização das batalhas
+
+Futura. Indicadores provisórios, resultado único e reinícios na arena. CA12 a CA14.
+
+## Sprint 07 — Integração, testes e otimização
+
+Futura. Integração da V0.1, regressões, estabilidade e captura de desempenho definida em PT04. CA01 a CA15. Refinamento de câmera/lock-on e débito de desempenho entram nesta etapa.
+
+## Fases posteriores
+
+Expansão de combate, magia, suportes e transformações, seguida de campanha/exploração e produção. Priorização depende dos resultados da V0.1 e das [[10 - Decisoes Tecnicas/Requisitos Pendentes|aprovações pendentes]]. Modos completos e visão final ficam em fases posteriores.
+
+[[Indice|Índice]]

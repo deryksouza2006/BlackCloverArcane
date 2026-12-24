@@ -1,5 +1,7 @@
 # Visão geral
 
+O [[00 - Visao Geral/Estado Atual|Estado Atual]] registra tarefa, revisão, binário, checkpoint e débitos. O [[07 - Agentes IA/Operacao e Colaboracao|protocolo]] orienta a execução. Esta nota concentra o contexto estável do projeto.
+
 ## Resumo executivo
 
 Project Arcane é o nome provisório de um RPG de ação 3D híbrido para Windows PC, em Unreal Engine 5.9.0. A campanha offline acompanha um protagonista fixo por regiões semiabertas interligadas, com personagens alternativos em momentos específicos e progressão pela história. Os encontros acontecem no próprio cenário de exploração, em arenas 3D com duelos 1v1 e até dois suportes. O jogo aceita teclado, mouse e controle.
